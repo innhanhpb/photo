@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- © 2026 Bản quyền thuộc về HKD In Nhanh Long Phước. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xem thử app Photo</title>
+<meta name="claude:search" content="Bản xem thử app đặt photo tài liệu của INNHANH PB, có ba tab Photo, Ảnh thẻ và In hình. Khách chọn PDF hoặc hình chụp giấy tờ, xem hướng dẫn lưu file từ Zalo riêng cho iPhone và Android, ghép 2 mặt căn cước công dân lên 1 tờ A4, chọn trang, khổ, màu, số mặt, số bản, đóng quyển, rồi xem tiền và đi thử các bước đặt in. Không gửi file, không in, không nhận tiền. Giao diện xanh đậm và cam.">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/photo.css">
+</head>
+<body>
+<p class="xem-thu"><b>Bản xem thử.</b> Không gửi file, không in, không nhận tiền.</p>
+<div class="thuong-hieu"><div class="logo"><img src="assets/logo.png" alt="INNHANH PB, In ấn và Sáng tạo 3D"></div><b>0364 020 184</b></div>
+<nav class="tab" aria-label="Dịch vụ"><div role="tablist">
+<button type="button" role="tab" data-tab="photo" aria-controls="photo"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="5" width="28" height="16" rx="2" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><rect x="6" y="18" width="44" height="20" rx="5" fill="#0a1a5c"/><circle cx="43" cy="24" r="2" fill="#f26200"/><rect x="13" y="30" width="30" height="21" rx="2" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><path d="M19 37h18M19 44h12" stroke="#f26200" stroke-width="3" stroke-linecap="round"/></svg>Photo</button>
+<button type="button" role="tab" data-tab="anh-the" aria-controls="anh-the"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="12" y="5" width="32" height="44" rx="4" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><circle cx="28" cy="21" r="7.5" fill="#f3c9a8"/><path d="M15.500 45c0-12 6-14 12.500-14s12.500 2 12.500 14z" fill="#0a1a5c"/></svg>Ảnh thẻ</button>
+<button type="button" role="tab" data-tab="in-hinh" aria-controls="in-hinh"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="5" y="9" width="46" height="38" rx="5" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><circle cx="39" cy="20" r="5" fill="#f26200"/><path d="M9 43l13-17 9 11 5-6 11 12z" fill="#0a1a5c"/></svg>In hình</button>
+</div></nav>
+
+<div id="photo" role="tabpanel">
+<header class="dau"><div class="gioi-thieu"><h1>Photo tài liệu</h1><p class="khau-hieu">Gửi PDF hoặc chụp giấy tờ, chọn kiểu in, thấy tiền ngay</p></div></header>
+<main>
+<div id="buoc-dat" class="ca-hang" style="display:grid;gap:16px;min-width:0">
+<section class="o">
+<h2><span class="so">1</span>Chọn tài liệu</h2>
+<div class="hai-nut">
+<label class="tai-anh"><input type="file" id="tep" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple>
+<span class="bieu" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M12 18v-6M9 15h6"/></svg></span>
+<b>Chọn file PDF, Word</b><small>File đã lưu trong máy. Bản thử này mới mở được PDF</small></label>
+<label class="tai-anh"><input type="file" id="tep-hinh" accept="image/*" multiple>
+<span class="bieu" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg></span>
+<b>Chụp giấy tờ</b><small>Hoặc lấy hình có sẵn. Nắn thẳng như bản scan, thêm 5.000đ một đơn</small></label>
+</div>
+<button type="button" id="nut-cccd"><svg viewBox="0 0 48 32" width="48" height="32" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="29" rx="4" fill="#fff" stroke="#0a1a5c" stroke-width="3"/><circle cx="14" cy="13" r="4.5" fill="#f26200"/><path d="M6.5 25c0-5 3-7 7.5-7s7.5 2 7.5 7z" fill="#0a1a5c"/><path d="M27 11h13M27 17h13M27 23h8" stroke="#0a1a5c" stroke-width="2.5" stroke-linecap="round"/></svg><span>Căn cước công dân<small>Ghép 2 mặt lên 1 mặt giấy, thêm 5.000đ</small></span></button>
+<p id="loi-tep" class="loi" role="alert"></p>
+<div id="ds"></div>
+<details class="chi-dan" id="chi-dan">
+<summary>File còn trong Zalo, Facebook?<small>Bấm vào đây xem cách lấy từng bước</small></summary>
+<div class="nhom"><div class="nhan" id="n-may">Anh/chị đang dùng máy nào?</div><div role="radiogroup" aria-labelledby="n-may"><label><input type="radio" name="may" id="may-iphone" value="iphone" checked><span>iPhone</span></label><label><input type="radio" name="may" id="may-android" value="android"><span>Android<small>Samsung, Oppo, Xiaomi...</small></span></label></div></div>
+<ol id="cac-buoc-luu"></ol>
+<label for="tep" class="nut-chon">Đã lưu xong, chọn file</label>
+<p class="nho">Tên nút có thể khác một chút tùy máy.</p>
+</details>
+</section>
+<section class="o" id="o-chon"><h2><span class="so">2</span>Tùy chọn tài liệu</h2><div id="chung" data-id="chung"></div></section>
+<section class="o" id="o-tien" hidden>
+<h2><span class="so">3</span>Tiền in</h2>
+<table class="tien"><tbody id="bang-tien"></tbody></table>
+<details><summary>Xem bảng giá</summary><div id="bang-gia"></div></details>
+</section>
+<section class="o thu-gia">
+<h2>Khung cho chủ tiệm thử</h2>
+<p>Khách sẽ không thấy khung này. Đổi cách tính ở đây, tiền phía trên đổi theo.</p>
+<button type="button" id="mau">Nạp tài liệu mẫu 12 trang để thử</button>
+<div class="nhom"><div class="nhan" id="n1">In 2 mặt</div><div role="radiogroup" aria-labelledby="n1"><label><input type="radio" name="haiMat" id="hm-mat" value="mat" checked><span>Mỗi mặt tính một lượt<small>1 tờ 2 mặt = 1.000đ</small></span></label><label><input type="radio" name="haiMat" id="hm-to" value="to"><span>Tính theo tờ<small>1 tờ 2 mặt = 500đ</small></span></label></div></div>
+<label><input type="checkbox" id="layGiaReHon" checked> Sát mốc giảm giá thì tự lấy mức rẻ hơn cho khách (500 tờ còn 240.480đ)</label>
+</section>
+<section class="o" id="o-tt" hidden>
+<h2><span class="so">4</span>Thông tin nhận tài liệu</h2>
+<label>Họ tên <input id="ho-ten" autocomplete="name"></label>
+<label>Số điện thoại / Zalo <input id="sdt" inputmode="tel" autocomplete="tel"></label>
+<label>Dặn thêm cho tiệm <textarea id="ghi-chu" rows="2"></textarea></label>
+<p class="nho">Tài liệu được đặt tên theo số điện thoại, tiệm giữ 7 ngày để in lại khi cần, sau đó tự xóa.</p>
+<p id="loi" class="loi" role="alert"></p>
+<button type="button" id="xem-lai" class="chinh">Xem lại đơn</button>
+</section>
+</div>
+<section class="o ca-hang" id="buoc-lai" hidden>
+<h2 tabindex="-1"><span class="so">5</span>Xem lại đơn</h2>
+<div id="tom-tat" class="tom-tat"></div>
+<label><input type="checkbox" id="dong-y"> Tôi đã xem kỹ số trang, kiểu in, số tiền và đồng ý cho tiệm giữ tài liệu 7 ngày</label>
+<p id="loi-gui" class="loi" role="alert"></p>
+<button type="button" id="xac-nhan" class="chinh" disabled>Chốt in, lấy mã QR</button>
+<div class="hai" style="grid-template-columns:1fr"><button type="button" id="sua">Quay lại sửa</button></div>
+</section>
+<section class="o ca-hang" id="buoc-xong" hidden>
+<h2 tabindex="-1"><span class="so">6</span>Theo dõi đơn</h2>
+<p class="xem-thu o-trong" id="don-gia"><b>Đơn giả.</b> Đừng chuyển tiền.</p>
+<div class="o-qr" id="o-qr">Mã QR đúng số tiền sẽ hiện ở đây khi chạy thật</div>
+<p style="text-align:center">Số tiền: <b id="q-tien"></b><br>Nội dung: <b><span id="q-dau"></span><span id="q-ma"></span></b></p>
+<div class="o-chu" id="o-chu"><p>Khung cho chủ tiệm. Khi chạy thật, tiền chuyển khoản về thì app tự biết. Khách trả tiền mặt thì chủ tiệm bấm nút này.</p><button type="button" id="tien-ve">Đã nhận tiền</button></div>
+<button type="button" id="chay" class="chinh" disabled>Chờ thanh toán</button>
+<p id="bao" class="bao" role="status"></p>
+<ul class="dong-tt" id="tt" aria-live="polite"><li class="roi">Đã chốt đơn, chờ thanh toán</li><li>Đã nhận tiền</li><li>Đơn hàng đã lên máy</li><li>In xong, mời anh/chị tới lấy</li></ul>
+<details open id="o-phieu"><summary>Phiếu đơn hàng ở mặt sau cùng</summary><p class="nho">Một tờ riêng nằm cuối xấp giấy, mặt trước để trắng, thông tin in ở mặt sau. Lật úp xấp giấy là thấy ngay đơn của ai. Tài liệu của khách không in thêm gì.</p><div id="phieu" class="to-phieu"></div></details>
+<div class="hai" style="grid-template-columns:1fr"><button type="button" id="moi">Đặt đơn khác</button></div>
+</section>
+</main>
+<div class="day-tong" id="day-tong" hidden><div><span><small id="dt-to"></small><b id="dt-tien" aria-live="polite"></b></span><button type="button" id="dt-nut" class="chinh">Đặt in</button></div></div>
+</div>
+
+<div id="anh-the" role="tabpanel" hidden>
+<header class="dau"><div class="gioi-thieu"><h1>Ảnh thẻ online</h1><p class="khau-hieu">Phần này đang chạy thử riêng</p></div></header>
+<main><section class="o ca-hang"><h2>Sẽ gắn vào đây khi chạy thử xong</h2><p>Lúc đó khách bấm tab này là vào thẳng phần làm ảnh thẻ, không phải mở link khác.</p><p><a href="https://claude.ai/artifact/PE7Uwdh1J5PL3d6zEZqT7W" target="_blank" rel="noopener">Mở bản xem thử ảnh thẻ</a></p></section></main>
+</div>
+<div id="in-hinh" role="tabpanel" hidden>
+<header class="dau"><div class="gioi-thieu"><h1>In hình</h1><p class="khau-hieu">Làm sau khi Photo xong</p></div></header>
+<main><section class="o ca-hang"><h2>Chưa làm</h2><p>Cần có trước: cỡ hình, loại giấy, giá và máy in.</p></section></main>
+</div>
+<dialog id="cccd" aria-labelledby="cccd-ten">
+<h2 id="cccd-ten">Ghép căn cước công dân</h2>
+<p>Chụp từng mặt, rồi kéo 4 góc cam cho khít mép thẻ. App ghép 2 mặt lên 1 tờ A4, đúng cỡ thẻ thật.</p>
+<div class="hai-mat">
+<section><label class="tai-anh"><input type="file" id="tep-truoc" accept="image/*"><b>Chụp mặt trước</b><small>Hoặc lấy hình có sẵn</small></label>
+<div id="chinh-truoc" hidden><canvas id="ve-truoc" class="keo" aria-label="Kéo 4 góc cho khít mặt trước"></canvas><button type="button" id="xoay-truoc">Xoay hình</button></div></section>
+<section><label class="tai-anh"><input type="file" id="tep-sau" accept="image/*"><b>Chụp mặt sau</b><small>Hoặc lấy hình có sẵn</small></label>
+<div id="chinh-sau" hidden><canvas id="ve-sau" class="keo" aria-label="Kéo 4 góc cho khít mặt sau"></canvas><button type="button" id="xoay-sau">Xoay hình</button></div></section>
+</div>
+<p id="cccd-loi" class="loi" role="alert"></p>
+<button type="button" id="cccd-ghep" class="chinh" disabled>Ghép lên 1 tờ</button>
+<button type="button" id="cccd-dong">Hủy</button>
+</dialog>
+<dialog id="nan" aria-labelledby="nan-ten">
+<h2 id="nan-ten">Nắn thẳng giấy tờ</h2>
+<p>Kéo 4 góc cam cho khít mép giấy. Nắn thẳng tính thêm 5.000đ một đơn dù mấy trang, để nguyên hình thì không tính thêm. <b id="nan-dem"></b></p>
+<canvas id="ve-nan" class="keo" aria-label="Kéo 4 góc cho khít mép giấy"></canvas>
+<button type="button" id="nan-ok" class="chinh">Nắn thẳng</button>
+<div class="hai"><button type="button" id="nan-nguyen">Để nguyên hình</button><button type="button" id="xoay-nan">Xoay hình</button></div>
+<button type="button" id="nan-dong">Hủy</button>
+</dialog>
+<dialog id="xem" aria-label="Xem trang lớn"><canvas></canvas><button type="button">Đóng</button></dialog>
+<footer class="chan-trang"><p><b>© 2026 Bản quyền thuộc về HKD In Nhanh Long Phước</b></p></footer>
+<script src="vendor/pdfjs/pdf.min.js"></script>
+<script src="js/gia.js"></script>
+<script src="js/huong-dan.js"></script>
+<script src="js/gui-don.js"></script>
+<script src="js/cccd.js"></script>
+<script src="js/photo.js"></script>
+<script src="js/tab.js"></script>
+</body>
+</html>
