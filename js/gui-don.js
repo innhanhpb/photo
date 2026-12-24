@@ -1,6 +1,10 @@
 // Gửi đơn thật về tiệm. API_PHOTO để trống thì trang chỉ chạy mô phỏng.
 // Điền địa chỉ web app (…/exec) của dự án Apps Script "Photo online", KHÔNG phải của Ảnh thẻ.
 const API_PHOTO = window.API_PHOTO_THU || '';
+if (API_PHOTO) { // chạy thật: bỏ mọi thứ chỉ dành cho bản xem thử
+  document.querySelectorAll('.chi-xem-thu').forEach(x => { x.hidden = true; });
+  document.getElementById('bao-thu').innerHTML = '<b>App mới chạy.</b> Có gì chưa ổn, anh/chị gọi 0364 020 184.';
+}
 {
   const b64 = async bytes => { // đọc theo khối để file lớn không làm treo điện thoại
     let s = '';

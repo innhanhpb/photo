@@ -45,7 +45,7 @@
       try {
         if (pdf) ds.push(await docPdf(f));
         else if (/^image\//.test(f.type)) hinh.push(await docHinh(f));
-        else if (/\.docx?$/i.test(f.name)) loi.push(`${f.name}: bản thử chưa đổi được file Word sang PDF. Anh/chị thử bằng file PDF giúp.`);
+        else if (/\.docx?$/i.test(f.name)) loi.push(`${f.name}: app chưa nhận file Word. Anh/chị lưu file thành PDF rồi chọn lại giúp.`);
         else loi.push(`${f.name}: app chỉ nhận PDF, Word và hình. Anh/chị lưu file thành PDF rồi gửi lại.`);
       } catch (e) {
         loi.push(e.name === 'PasswordException' ? `${f.name}: file có mật khẩu. Anh/chị gỡ mật khẩu rồi gửi lại.` : `${f.name}: không mở được file này.`);

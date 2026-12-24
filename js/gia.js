@@ -44,7 +44,7 @@ function tinhTien(ds, c = CACH_TINH, g = BANG_GIA) {
     for (const x of l) {
       if (x.giay === 'bia') continue; // tiền bìa đã nằm trong tiền đóng quyển
       const loai = x.mau, k = loai + x.kho;
-      const o = nhom[k] ??= { loai, kho: x.kho, to: 0, dem: 0 };
+      const o = nhom[k] = nhom[k] || { loai, kho: x.kho, to: 0, dem: 0 };
       o.to += x.to;
       o.dem += c.haiMat === 'mat' ? x.soMat : x.to;
     }

@@ -4,13 +4,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xem thử app Photo</title>
+<title>Photo tài liệu, INNHANH PB</title>
 <meta name="claude:search" content="Bản xem thử app đặt photo tài liệu của INNHANH PB, có ba tab Photo, Ảnh thẻ và In hình. Khách chọn PDF hoặc hình chụp giấy tờ, xem hướng dẫn lưu file từ Zalo riêng cho iPhone và Android, ghép 2 mặt căn cước công dân lên 1 tờ A4, chọn trang, khổ, màu, số mặt, số bản, đóng quyển, rồi xem tiền và đi thử các bước đặt in. Không gửi file, không in, không nhận tiền. Giao diện xanh đậm và cam.">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/photo.css">
 </head>
 <body>
-<p class="xem-thu"><b>Bản xem thử.</b> Không gửi file, không in, không nhận tiền.</p>
+<p class="xem-thu" id="bao-thu"><b>Bản xem thử.</b> Không gửi file, không in, không nhận tiền.</p>
 <div class="thuong-hieu"><div class="logo"><img src="assets/logo.png" alt="INNHANH PB, In ấn và Sáng tạo 3D"></div><b>0364 020 184</b></div>
 <nav class="tab" aria-label="Dịch vụ"><div role="tablist">
 <button type="button" role="tab" data-tab="photo" aria-controls="photo"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="5" width="28" height="16" rx="2" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><rect x="6" y="18" width="44" height="20" rx="5" fill="#0a1a5c"/><circle cx="43" cy="24" r="2" fill="#f26200"/><rect x="13" y="30" width="30" height="21" rx="2" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><path d="M19 37h18M19 44h12" stroke="#f26200" stroke-width="3" stroke-linecap="round"/></svg>Photo</button>
@@ -27,7 +27,7 @@
 <div class="hai-nut">
 <label class="tai-anh"><input type="file" id="tep" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple>
 <span class="bieu" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M12 18v-6M9 15h6"/></svg></span>
-<b>Chọn file PDF, Word</b><small>File đã lưu trong máy. Bản thử này mới mở được PDF</small></label>
+<b>Chọn file PDF</b><small>File đã lưu trong máy. File Word thì lưu thành PDF trước giúp tiệm</small></label>
 <label class="tai-anh"><input type="file" id="tep-hinh" accept="image/*" multiple>
 <span class="bieu" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg></span>
 <b>Chụp giấy tờ</b><small>Hoặc lấy hình có sẵn. Nắn thẳng như bản scan, thêm 5.000đ một đơn</small></label>
@@ -49,7 +49,7 @@
 <table class="tien"><tbody id="bang-tien"></tbody></table>
 <details><summary>Xem bảng giá</summary><div id="bang-gia"></div></details>
 </section>
-<section class="o thu-gia">
+<section class="o thu-gia chi-xem-thu">
 <h2>Khung cho chủ tiệm thử</h2>
 <p>Khách sẽ không thấy khung này. Đổi cách tính ở đây, tiền phía trên đổi theo.</p>
 <button type="button" id="mau">Nạp tài liệu mẫu 12 trang để thử</button>
@@ -92,11 +92,11 @@
 
 <div id="anh-the" role="tabpanel" hidden>
 <header class="dau"><div class="gioi-thieu"><h1>Ảnh thẻ online</h1><p class="khau-hieu">Phần này đang chạy thử riêng</p></div></header>
-<main><section class="o ca-hang"><h2>Sẽ gắn vào đây khi chạy thử xong</h2><p>Lúc đó khách bấm tab này là vào thẳng phần làm ảnh thẻ, không phải mở link khác.</p><p><a href="https://claude.ai/artifact/PE7Uwdh1J5PL3d6zEZqT7W" target="_blank" rel="noopener">Mở bản xem thử ảnh thẻ</a></p></section></main>
+<main><section class="o ca-hang"><h2>Tiệm đang chuẩn bị phần này</h2><p>Cần ảnh thẻ ngay, anh/chị gọi 0364 020 184.</p><p class="chi-xem-thu"><a href="https://claude.ai/artifact/PE7Uwdh1J5PL3d6zEZqT7W" target="_blank" rel="noopener">Mở bản xem thử ảnh thẻ</a></p></section></main>
 </div>
 <div id="in-hinh" role="tabpanel" hidden>
-<header class="dau"><div class="gioi-thieu"><h1>In hình</h1><p class="khau-hieu">Làm sau khi Photo xong</p></div></header>
-<main><section class="o ca-hang"><h2>Chưa làm</h2><p>Cần có trước: cỡ hình, loại giấy, giá và máy in.</p></section></main>
+<header class="dau"><div class="gioi-thieu"><h1>In hình</h1><p class="khau-hieu">Sắp có</p></div></header>
+<main><section class="o ca-hang"><h2>Tiệm đang chuẩn bị phần này</h2><p>Cần in hình ngay, anh/chị gọi 0364 020 184.</p></section></main>
 </div>
 <dialog id="cccd" aria-labelledby="cccd-ten">
 <h2 id="cccd-ten">Ghép căn cước công dân</h2>
