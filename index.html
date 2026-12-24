@@ -19,7 +19,7 @@
 </div></nav>
 
 <div id="photo" role="tabpanel">
-<header class="dau"><div class="gioi-thieu"><h1>Photo tài liệu</h1><p class="khau-hieu">Gửi PDF hoặc chụp giấy tờ, chọn kiểu in, thấy tiền ngay</p></div></header>
+<header class="dau"><div class="gioi-thieu"><h1>Photo tài liệu</h1><p class="khau-hieu">Gửi PDF, Word hoặc chụp giấy tờ, chọn kiểu in, thấy tiền ngay</p></div></header>
 <main>
 <div id="buoc-dat" class="ca-hang" style="display:grid;gap:16px;min-width:0">
 <section class="o">
@@ -27,12 +27,13 @@
 <div class="hai-nut">
 <label class="tai-anh"><input type="file" id="tep" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple>
 <span class="bieu" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M12 18v-6M9 15h6"/></svg></span>
-<b>Chọn file PDF</b><small>File đã lưu trong máy. File Word thì lưu thành PDF trước giúp tiệm</small></label>
+<b>Chọn file PDF, Word</b><small>File đã lưu trong máy. File Word được đổi sang PDF để xem trước</small></label>
 <label class="tai-anh"><input type="file" id="tep-hinh" accept="image/*" multiple>
 <span class="bieu" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg></span>
 <b>Chụp giấy tờ</b><small>Hoặc lấy hình có sẵn. Nắn thẳng như bản scan, thêm 5.000đ một đơn</small></label>
 </div>
 <button type="button" id="nut-cccd"><svg viewBox="0 0 48 32" width="48" height="32" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="29" rx="4" fill="#fff" stroke="#0a1a5c" stroke-width="3"/><circle cx="14" cy="13" r="4.5" fill="#f26200"/><path d="M6.5 25c0-5 3-7 7.5-7s7.5 2 7.5 7z" fill="#0a1a5c"/><path d="M27 11h13M27 17h13M27 23h8" stroke="#0a1a5c" stroke-width="2.5" stroke-linecap="round"/></svg><span>Căn cước công dân<small>Ghép 2 mặt lên 1 mặt giấy, thêm 5.000đ</small></span></button>
+<div id="cho-word" aria-live="polite"></div>
 <p id="loi-tep" class="loi" role="alert"></p>
 <div id="ds"></div>
 <details class="chi-dan" id="chi-dan">

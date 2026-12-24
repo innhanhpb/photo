@@ -23,10 +23,10 @@
   const hinhIn = d => d.hinh.map(h => { if (!d.trang) return h; const c = document.createElement('canvas'); c.width = h.width; c.height = h.height; c.getContext('2d').drawImage(h, 0, 0); lamTrang(c); return c; });
 
   /* Đọc file */
-  async function docPdf(f) {
+  async function docPdf(f, ten = f.name) {
     // isEvalSupported tắt để file lạ không chạy được mã trong trang
     const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer(), isEvalSupported: false }).promise;
-    return taiLieu(f.name, pdf.numPages, { pdf });
+    return taiLieu(ten, pdf.numPages, { pdf });
   }
   async function docHinh(f) {
     const b = await createImageBitmap(f), ti = Math.min(1, 2200 / Math.max(b.width, b.height));
@@ -35,6 +35,22 @@
     c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
     b.close();
     return c;
+  }
+  // File Word: máy của tiệm đổi sang PDF, khách xem đúng bản sẽ in
+  let choWord = [];
+  const LOI_WORD = { 'mat-khau': 'file có mật khẩu. Anh/chị gỡ mật khẩu rồi gửi lại.', lau: 'tiệm chưa đổi được file Word lúc này. Anh/chị thử lại, hoặc lưu file thành PDF rồi chọn lại giúp.', 'khong-an-toan': 'file có macro hoặc lấy nội dung từ nơi khác nên tiệm không mở. Anh/chị lưu thành PDF rồi chọn lại giúp.', hong: 'không mở được file này. Anh/chị thử lưu thành PDF rồi chọn lại giúp.' };
+  const veCho = () => {
+    $('cho-word').innerHTML = choWord.map(w => `<div><span><b>${thoat(w.ten)}</b><small>Đang đổi sang PDF để anh/chị xem trước, thường dưới 1 phút</small></span><button type="button" data-bo="${w.id}">Bỏ</button></div>`).join('');
+  };
+  $('cho-word').onclick = e => { const b = e.target.closest('[data-bo]'); if (b) { choWord = choWord.filter(w => w.id != b.dataset.bo); veCho(); } };
+  async function nhanWord(f) {
+    const w = { id: ++so, ten: f.name }, con = () => choWord.includes(w);
+    choWord.push(w); veCho();
+    try {
+      const d = await docPdf(new Blob([await donThat.doiWord(f, con)]), f.name);
+      if (con()) ds.push(d); else d.pdf.destroy();
+    } catch (e) { if (con()) $('loi-tep').textContent += `${$('loi-tep').textContent ? '\n' : ''}${f.name}: ${LOI_WORD[e.word] || (e.word ? LOI_WORD.hong : 'chưa gửi được file về tiệm. Anh/chị chọn lại giúp.')}`; }
+    choWord = choWord.filter(x => x !== w); veCho(); veDs();
   }
   async function nhan(files) {
     const loi = [], hinh = [];
@@ -45,7 +61,11 @@
       try {
         if (pdf) ds.push(await docPdf(f));
         else if (/^image\//.test(f.type)) hinh.push(await docHinh(f));
-        else if (/\.docx?$/i.test(f.name)) loi.push(`${f.name}: app chưa nhận file Word. Anh/chị lưu file thành PDF rồi chọn lại giúp.`);
+        else if (/\.docx?$/i.test(f.name)) {
+          if (!API_PHOTO) loi.push(`${f.name}: bản xem thử chưa đổi được file Word.`);
+          else if (f.size > 20 * 1048576) loi.push(`${f.name}: file Word nặng hơn 20 MB. Anh/chị lưu thành PDF rồi chọn lại giúp.`);
+          else nhanWord(f); // không chờ, để file khác hiện ngay
+        }
         else loi.push(`${f.name}: app chỉ nhận PDF, Word và hình. Anh/chị lưu file thành PDF rồi gửi lại.`);
       } catch (e) {
         loi.push(e.name === 'PasswordException' ? `${f.name}: file có mật khẩu. Anh/chị gỡ mật khẩu rồi gửi lại.` : `${f.name}: không mở được file này.`);
@@ -259,7 +279,7 @@ ${d.hinh && !d.laMau && !d.ghep ? '<label><input type="checkbox" data-trang> Là
   const khach = () => `Người nhận: ${$('ho-ten').value.trim()}, ${$('sdt').value.trim()}` + ($('ghi-chu').value.trim() ? `\nDặn thêm: ${$('ghi-chu').value.trim()}` : '');
   $('xem-lai').onclick = () => {
     const rong = ds.find(d => !d.chon.size);
-    const loi = rong ? `"${rong.ten}" chưa chọn trang nào để in.` : !$('ho-ten').value.trim() ? 'Anh/chị điền họ tên giúp.' : !/^(0|\+?84)\d{9}$/.test($('sdt').value.replace(/[\s.-]/g, '')) ? 'Số điện thoại chưa đúng, cần đủ 10 số.' : '';
+    const loi = choWord.length ? 'File Word đang đổi sang PDF, anh/chị đợi chút giúp.' : rong ? `"${rong.ten}" chưa chọn trang nào để in.` : !$('ho-ten').value.trim() ? 'Anh/chị điền họ tên giúp.' : !/^(0|\+?84)\d{9}$/.test($('sdt').value.replace(/[\s.-]/g, '')) ? 'Số điện thoại chưa đúng, cần đủ 10 số.' : '';
     $('loi').textContent = loi;
     if (loi) return;
     $('tom-tat').textContent = phieuIn() + '\n\n' + khach() + '\n\nTổng cộng: ' + tien(tinhTien(ds).tong);
@@ -328,7 +348,7 @@ ${d.hinh && !d.laMau && !d.ghep ? '<label><input type="checkbox" data-trang> Là
     li[2].classList.add('roi'); $('bao').textContent = 'Đơn hàng đã lên máy, đang in.';
     hen = [setTimeout(() => { li[3].classList.add('roi'); $('bao').textContent = 'In xong, mời anh/chị tới lấy.'; }, 4000)];
   };
-  $('moi').onclick = () => { hen.forEach(clearTimeout); ds.forEach(d => d.pdf?.destroy()); ds = []; Object.assign(chung, GOC); veChung(); veDs(); $('ghi-chu').value = ''; moBuoc('buoc-dat'); };
+  $('moi').onclick = () => { choWord = []; veCho(); hen.forEach(clearTimeout); ds.forEach(d => d.pdf?.destroy()); ds = []; Object.assign(chung, GOC); veChung(); veDs(); $('ghi-chu').value = ''; moBuoc('buoc-dat'); };
 
   veChung();
 

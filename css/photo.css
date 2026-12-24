@@ -118,3 +118,10 @@ canvas.keo{width:auto;max-height:46vh!important;margin:10px auto 0!important;tou
 .bao{margin:12px 0 0;text-align:center;font-size:18px;font-weight:600;color:#07612c}.bao:empty{margin:0}
 #ds canvas,#xem canvas{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .o-qr img{width:100%;height:auto}
+
+#cho-word{display:grid;gap:10px}
+#cho-word:not(:empty){margin-top:14px}
+#cho-word div{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--vien);border-radius:16px;padding:12px 14px}
+#cho-word span{min-width:0;overflow-wrap:anywhere}
+#cho-word small{display:block;color:var(--phu)}
+#cho-word button{flex:none}

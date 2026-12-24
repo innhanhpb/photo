@@ -50,6 +50,19 @@ if (API_PHOTO) { // chạy thật: bỏ mọi thứ chỉ dành cho bản xem th
       }
       return goi('don', { phieu: { ...phieu, taiLieu: tl }, tep });
     },
+    // Gửi file Word về tiệm, máy tiệm đổi sang PDF rồi trả lại. con(): khách còn chờ file này không.
+    async doiWord(f, con) {
+      const id = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
+      await goi('word', { id, duoi: /\.doc$/i.test(f.name) ? 'doc' : 'docx', tep: await b64(new Uint8Array(await f.arrayBuffer())) });
+      const han = Date.now() + 18e4;
+      while (con() && Date.now() < han) {
+        await new Promise(r => setTimeout(r, 2500));
+        let j; try { j = await (await fetch(API_PHOTO + '?hd=word&id=' + id)).json(); } catch { continue; } // mạng chập chờn thì hỏi lại
+        if (j.tt === 'loi') throw Object.assign(new Error(j.loi), { word: j.loi });
+        if (j.tt === 'xong') return Uint8Array.from(atob(j.pdf), c => c.charCodeAt(0));
+      }
+      throw Object.assign(new Error('lau'), { word: 'lau' });
+    },
     chay: maDon => goi('chay', { maDon }),
     hoi: async ma => (await fetch(API_PHOTO + '?hd=trangThai&ma=' + ma)).json(),
     qr: (ma, soTien) => `https://qr.sepay.vn/img?acc=108886832915&bank=VietinBank&amount=${soTien}&des=${encodeURIComponent('SEVQR ' + ma)}`
