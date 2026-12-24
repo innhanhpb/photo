@@ -355,7 +355,7 @@ ${d.hinh && !d.laMau && !d.ghep ? `<label><input type="checkbox" data-trang> Là
   /* Nhớ đơn đang dở: qua app ngân hàng rồi quay lại, trang có tải lại cũng không mất đơn */
   const nhoDon = d => { try { d ? localStorage.setItem('photo-don', JSON.stringify(d)) : localStorage.removeItem('photo-don'); } catch { } };
   const donDo = () => { try { const d = JSON.parse(localStorage.getItem('photo-don')); return d && Date.now() - d.luc < 864e5 && /^PH\w{8}$/.test(d.ma) && d.tong > 0 ? d : null; } catch { return null; } };
-  let hoiNgay = null;
+  let hoiNgay = null, nhac = 0;
   function theoDoi(ma, tu = Date.now()) {
     clearTimeout(hen[0]);
     const hoi = async () => {
@@ -379,6 +379,7 @@ ${d.hinh && !d.laMau && !d.ghep ? `<label><input type="checkbox" data-trang> Là
     $('q-dau').textContent = 'SEVQR '; // VietinBank cần chữ này đứng đầu thì SePay mới báo tiền về
     const anh = new Image(); anh.alt = 'Mã QR chuyển khoản ' + tien(tong); anh.src = donThat.qr(ma, tong); $('o-qr').replaceChildren(anh);
     hienThat('cho-tien'); moBuoc('buoc-xong'); theoDoi(ma);
+    clearTimeout(nhac); nhac = setTimeout(() => { if (hoiNgay && $('bao').dataset.tt === 'cho-tien') $('bao').innerHTML = `Đã chuyển khoản thì anh/chị chờ thêm chút. Ngân hàng có lúc báo chậm vài phút, đừng chuyển lại. ${en('Already paid? The bank can take a few minutes, please do not pay twice.')}`; }, 9e4); // ngày 24/12/2026 có khoản VietinBank báo chậm hơn 3 phút
   }
   async function guiThat(ma, tong) {
     const nut = $('xac-nhan'), cu = nut.innerHTML;
