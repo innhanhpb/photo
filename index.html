@@ -4,51 +4,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photo tài liệu, INNHANH PB</title>
-<meta name="claude:search" content="Bản xem thử app đặt photo tài liệu của INNHANH PB, có ba tab Photo, Ảnh thẻ và In hình. Khách chọn PDF hoặc hình chụp giấy tờ, xem hướng dẫn lưu file từ Zalo riêng cho iPhone và Android, ghép 2 mặt căn cước công dân lên 1 tờ A4, chọn trang, khổ, màu, số mặt, số bản, đóng quyển, rồi xem tiền và đi thử các bước đặt in. Không gửi file, không in, không nhận tiền. Giao diện xanh đậm và cam.">
-<link rel="stylesheet" href="css/app.css">
-<link rel="stylesheet" href="css/photo.css">
+<title>PHOTO ONLINE, INNHANH PB</title>
+<meta name="description" content="Photo online của INNHANH PB: gửi PDF, Word hoặc hình chụp giấy tờ, chọn kiểu in, trả tiền bằng QR, máy tiệm tự in. Online document printing.">
+<link rel="stylesheet" href="css/app.css?v=3">
+<link rel="stylesheet" href="css/photo.css?v=3">
 </head>
 <body>
 <p class="xem-thu" id="bao-thu"><b>Bản xem thử.</b> Không gửi file, không in, không nhận tiền.</p>
 <div class="thuong-hieu"><div class="logo"><img src="assets/logo.png" alt="INNHANH PB, In ấn và Sáng tạo 3D"></div><b>0364 020 184</b></div>
 <nav class="tab" aria-label="Dịch vụ"><div role="tablist">
-<button type="button" role="tab" data-tab="photo" aria-controls="photo"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="5" width="28" height="16" rx="2" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><rect x="6" y="18" width="44" height="20" rx="5" fill="#0a1a5c"/><circle cx="43" cy="24" r="2" fill="#f26200"/><rect x="13" y="30" width="30" height="21" rx="2" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><path d="M19 37h18M19 44h12" stroke="#f26200" stroke-width="3" stroke-linecap="round"/></svg>Photo</button>
-<button type="button" role="tab" data-tab="anh-the" aria-controls="anh-the"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="12" y="5" width="32" height="44" rx="4" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><circle cx="28" cy="21" r="7.5" fill="#f3c9a8"/><path d="M15.500 45c0-12 6-14 12.500-14s12.500 2 12.500 14z" fill="#0a1a5c"/></svg>Ảnh thẻ</button>
-<button type="button" role="tab" data-tab="in-hinh" aria-controls="in-hinh"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="5" y="9" width="46" height="38" rx="5" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><circle cx="39" cy="20" r="5" fill="#f26200"/><path d="M9 43l13-17 9 11 5-6 11 12z" fill="#0a1a5c"/></svg>In hình</button>
+<button type="button" role="tab" data-tab="photo" aria-controls="photo"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="5" width="28" height="16" rx="2" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><rect x="6" y="18" width="44" height="20" rx="5" fill="#0a1a5c"/><circle cx="43" cy="24" r="2" fill="#f26200"/><rect x="13" y="30" width="30" height="21" rx="2" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><path d="M19 37h18M19 44h12" stroke="#f26200" stroke-width="3" stroke-linecap="round"/></svg><span>Photo <i class="en" lang="en">Documents</i></span></button>
+<button type="button" role="tab" data-tab="anh-the" aria-controls="anh-the"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="12" y="5" width="32" height="44" rx="4" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><circle cx="28" cy="21" r="7.5" fill="#f3c9a8"/><path d="M15.500 45c0-12 6-14 12.500-14s12.500 2 12.500 14z" fill="#0a1a5c"/></svg><span>Ảnh thẻ <i class="en" lang="en">ID photo</i></span></button>
+<button type="button" role="tab" data-tab="in-hinh" aria-controls="in-hinh"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="5" y="9" width="46" height="38" rx="5" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><circle cx="39" cy="20" r="5" fill="#f26200"/><path d="M9 43l13-17 9 11 5-6 11 12z" fill="#0a1a5c"/></svg><span>In hình <i class="en" lang="en">Photos</i></span></button>
 </div></nav>
 
 <div id="photo" role="tabpanel">
-<header class="dau"><div class="gioi-thieu"><h1>Photo tài liệu</h1><p class="khau-hieu">Gửi PDF, Word hoặc chụp giấy tờ, chọn kiểu in, thấy tiền ngay</p></div></header>
+<header class="dau"><div class="gioi-thieu"><h1>PHOTO ONLINE</h1><p class="khau-hieu">Gửi file, trả tiền, máy tiệm tự in<i class="en" lang="en">Send files, pay, we print automatically</i></p><ol class="duong-di"><li><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M13 6h20l11 11v31a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z" fill="#fff" stroke="#0a1a5c" stroke-width="2.5" stroke-linejoin="round"/><path d="M33 6v11h11z" fill="#0a1a5c"/><path d="M17 26h20M17 33h13" stroke="#9aa3bb" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="43" r="10" fill="#f26200"/><path d="M41 38v10M36 43h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><b>Chọn file</b><i class="en" lang="en">Files</i></li><li><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="7" y="7" width="42" height="42" rx="8" fill="#fff" stroke="#0a1a5c" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 19h26M15 29h26M15 39h26" stroke="#0a1a5c" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="19" r="5" fill="#f26200" stroke="#fff" stroke-width="2"/><circle cx="21" cy="29" r="5" fill="#f26200" stroke="#fff" stroke-width="2"/><circle cx="36" cy="39" r="5" fill="#f26200" stroke="#fff" stroke-width="2"/></svg><b>Kiểu in</b><i class="en" lang="en">Options</i></li><li><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="11" y="5" width="30" height="42" rx="5" fill="#0a1a5c"/><rect x="16" y="10" width="20" height="9" rx="2" fill="#fff"/><g fill="#8fa5e8"><circle cx="19" cy="27" r="2.6"/><circle cx="26" cy="27" r="2.6"/><circle cx="33" cy="27" r="2.6"/><circle cx="19" cy="35" r="2.6"/><circle cx="26" cy="35" r="2.6"/></g><circle cx="40" cy="41" r="11" fill="#f26200" stroke="#fff" stroke-width="2"/><text x="40" y="46.500" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">đ</text></svg><b>Trả tiền</b><i class="en" lang="en">Pay</i></li><li><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="15" y="5" width="26" height="15" rx="2" fill="#fff" stroke="#0a1a5c" stroke-width="2.5" stroke-linejoin="round"/><rect x="6" y="18" width="44" height="21" rx="5" fill="#0a1a5c"/><circle cx="43" cy="24" r="2.300" fill="#f26200"/><rect x="14" y="31" width="28" height="20" rx="2" fill="#fff" stroke="#0a1a5c" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 41l4 4 8-8" fill="none" stroke="#f26200" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Tự in</b><i class="en" lang="en">Print</i></li></ol></div></header>
 <main>
+<button type="button" class="don-cu ca-hang" id="don-cu" hidden></button>
 <div id="buoc-dat" class="ca-hang" style="display:grid;gap:16px;min-width:0">
 <section class="o">
-<h2><span class="so">1</span>Chọn tài liệu</h2>
+<h2 class="tieu-de"><span class="hinh-buoc"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M13 6h20l11 11v31a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z" fill="#fff" stroke="#0a1a5c" stroke-width="2.5" stroke-linejoin="round"/><path d="M33 6v11h11z" fill="#0a1a5c"/><path d="M17 26h20M17 33h13" stroke="#9aa3bb" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="43" r="10" fill="#f26200"/><path d="M41 38v10M36 43h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><em>1</em></span><span>Chọn tài liệu <i class="en" lang="en">Choose your files</i><small>PDF, Word, hình chụp hoặc căn cước</small></span></h2>
 <div class="hai-nut">
 <label class="tai-anh"><input type="file" id="tep" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple>
 <span class="bieu" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M12 18v-6M9 15h6"/></svg></span>
-<b>Chọn file PDF, Word</b><small>File đã lưu trong máy. File Word được đổi sang PDF để xem trước</small></label>
+<b>Chọn file PDF, Word</b><i class="en" lang="en">Choose PDF or Word files</i><small>File Word được đổi sang PDF để xem trước</small></label>
 <label class="tai-anh"><input type="file" id="tep-hinh" accept="image/*" multiple>
 <span class="bieu" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg></span>
-<b>Chụp giấy tờ</b><small>Hoặc lấy hình có sẵn. Nắn thẳng như bản scan, thêm 5.000đ một đơn</small></label>
+<b>Chụp giấy tờ</b><i class="en" lang="en">Scan papers with camera</i><small>Hoặc lấy hình có sẵn. Nắn thẳng, thêm 5.000đ một đơn</small></label>
 </div>
-<button type="button" id="nut-cccd"><svg viewBox="0 0 48 32" width="48" height="32" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="29" rx="4" fill="#fff" stroke="#0a1a5c" stroke-width="3"/><circle cx="14" cy="13" r="4.5" fill="#f26200"/><path d="M6.5 25c0-5 3-7 7.5-7s7.5 2 7.5 7z" fill="#0a1a5c"/><path d="M27 11h13M27 17h13M27 23h8" stroke="#0a1a5c" stroke-width="2.5" stroke-linecap="round"/></svg><span>Căn cước công dân<small>Ghép 2 mặt lên 1 mặt giấy, thêm 5.000đ</small></span></button>
-<div id="cho-word" aria-live="polite"></div>
+<button type="button" id="nut-cccd"><svg viewBox="0 0 48 32" width="48" height="32" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="29" rx="4" fill="#fff" stroke="#0a1a5c" stroke-width="3"/><circle cx="14" cy="13" r="4.5" fill="#f26200"/><path d="M6.5 25c0-5 3-7 7.5-7s7.5 2 7.5 7z" fill="#0a1a5c"/><path d="M27 11h13M27 17h13M27 23h8" stroke="#0a1a5c" stroke-width="2.5" stroke-linecap="round"/></svg><span>Căn cước công dân <i class="en" lang="en">ID card</i><small>Ghép 2 mặt lên 1 mặt giấy, thêm 5.000đ<br><i lang="en">Both sides on one page, +5,000đ</i></small></span></button>
+<div id="dang-tai" aria-live="polite"></div>
 <p id="loi-tep" class="loi" role="alert"></p>
 <div id="ds"></div>
 <details class="chi-dan" id="chi-dan">
-<summary>File còn trong Zalo, Facebook?<small>Bấm vào đây xem cách lấy từng bước</small></summary>
-<div class="nhom"><div class="nhan" id="n-may">Anh/chị đang dùng máy nào?</div><div role="radiogroup" aria-labelledby="n-may"><label><input type="radio" name="may" id="may-iphone" value="iphone" checked><span>iPhone</span></label><label><input type="radio" name="may" id="may-android" value="android"><span>Android<small>Samsung, Oppo, Xiaomi...</small></span></label></div></div>
+<summary>File còn trong Zalo, Facebook?<small>Bấm vào đây xem cách lấy từng bước<br><i lang="en">File still in a chat app? See how to save it</i></small></summary>
+<div class="nhom"><div class="nhan" id="n-may">Anh/chị đang dùng máy nào? <i class="en" lang="en">Your phone</i></div><div role="radiogroup" aria-labelledby="n-may"><label><input type="radio" name="may" id="may-iphone" value="iphone" checked><span>iPhone</span></label><label><input type="radio" name="may" id="may-android" value="android"><span>Android<small>Samsung, Oppo, Xiaomi...</small></span></label></div></div>
 <ol id="cac-buoc-luu"></ol>
-<label for="tep" class="nut-chon">Đã lưu xong, chọn file</label>
+<label for="tep" class="nut-chon"><span>Đã lưu xong, chọn file <i class="en" lang="en">Saved, choose file</i></span></label>
 <p class="nho">Tên nút có thể khác một chút tùy máy.</p>
 </details>
 </section>
-<section class="o" id="o-chon"><h2><span class="so">2</span>Tùy chọn tài liệu</h2><div id="chung" data-id="chung"></div></section>
+<section class="o" id="o-chon"><h2 class="tieu-de"><span class="hinh-buoc"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="7" y="7" width="42" height="42" rx="8" fill="#fff" stroke="#0a1a5c" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 19h26M15 29h26M15 39h26" stroke="#0a1a5c" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="19" r="5" fill="#f26200" stroke="#fff" stroke-width="2"/><circle cx="21" cy="29" r="5" fill="#f26200" stroke="#fff" stroke-width="2"/><circle cx="36" cy="39" r="5" fill="#f26200" stroke="#fff" stroke-width="2"/></svg><em>2</em></span><span>Tùy chọn tài liệu <i class="en" lang="en">Print options</i><small>Màu, khổ giấy, số mặt, số bản</small></span></h2><div id="chung" data-id="chung"></div></section>
 <section class="o" id="o-tien" hidden>
-<h2><span class="so">3</span>Tiền in</h2>
+<h2 class="tieu-de"><span class="hinh-buoc"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="11" y="5" width="30" height="42" rx="5" fill="#0a1a5c"/><rect x="16" y="10" width="20" height="9" rx="2" fill="#fff"/><g fill="#8fa5e8"><circle cx="19" cy="27" r="2.6"/><circle cx="26" cy="27" r="2.6"/><circle cx="33" cy="27" r="2.6"/><circle cx="19" cy="35" r="2.6"/><circle cx="26" cy="35" r="2.6"/></g><circle cx="40" cy="41" r="11" fill="#f26200" stroke="#fff" stroke-width="2"/><text x="40" y="46.500" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">đ</text></svg><em>3</em></span><span>Tạm tính <i class="en" lang="en">Estimated price</i><small>Tính theo số trang và kiểu in đã chọn</small></span></h2>
 <table class="tien"><tbody id="bang-tien"></tbody></table>
-<details><summary>Xem bảng giá</summary><div id="bang-gia"></div></details>
+<details><summary>Xem bảng giá <i class="en" lang="en">Price list</i></summary><div id="bang-gia"></div></details>
 </section>
 <section class="o thu-gia chi-xem-thu">
 <h2>Khung cho chủ tiệm thử</h2>
@@ -58,76 +59,71 @@
 <label><input type="checkbox" id="layGiaReHon" checked> Sát mốc giảm giá thì tự lấy mức rẻ hơn cho khách (500 tờ còn 240.480đ)</label>
 </section>
 <section class="o" id="o-tt" hidden>
-<h2><span class="so">4</span>Thông tin nhận tài liệu</h2>
-<label>Họ tên <input id="ho-ten" autocomplete="name"></label>
-<label>Số điện thoại / Zalo <input id="sdt" inputmode="tel" autocomplete="tel"></label>
-<label>Dặn thêm cho tiệm <textarea id="ghi-chu" rows="2"></textarea></label>
-<p class="nho">Tài liệu được đặt tên theo số điện thoại, tiệm giữ 7 ngày để in lại khi cần, sau đó tự xóa.</p>
-<p id="loi" class="loi" role="alert"></p>
-<button type="button" id="xem-lai" class="chinh">Xem lại đơn</button>
+<h2 class="tieu-de"><span class="hinh-buoc"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="5" y="11" width="46" height="34" rx="6" fill="#fff" stroke="#0a1a5c" stroke-width="2.5" stroke-linejoin="round"/><circle cx="19" cy="24" r="5.500" fill="#f3c9a8"/><path d="M10 38c0-7 4-9 9-9s9 2 9 9z" fill="#0a1a5c"/><path d="M33 22h12M33 29h12" stroke="#0a1a5c" stroke-width="3" stroke-linecap="round"/><path d="M33 36h7" stroke="#f26200" stroke-width="3" stroke-linecap="round"/></svg><em>4</em></span><span>Thông tin nhận tài liệu <i class="en" lang="en">Your details</i><small>Để tiệm gọi khi in xong</small></span></h2>
+<label>Họ tên <i class="en" lang="en">Full name</i><input id="ho-ten" autocomplete="name" aria-describedby="loi-ten"></label><p class="loi" id="loi-ten"></p>
+<label>Số điện thoại / Zalo <i class="en" lang="en">Phone number</i><input id="sdt" inputmode="tel" autocomplete="tel" aria-describedby="loi-sdt"></label><p class="loi" id="loi-sdt"></p>
 </section>
 </div>
 <section class="o ca-hang" id="buoc-lai" hidden>
-<h2 tabindex="-1"><span class="so">5</span>Xem lại đơn</h2>
+<h2 class="tieu-de" tabindex="-1"><span class="hinh-buoc"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="6" width="32" height="42" rx="4" fill="#fff" stroke="#0a1a5c" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 17l3 3 5-6M14 29l3 3 5-6" fill="none" stroke="#0b8a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 18h8M27 30h5" stroke="#9aa3bb" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="37" r="9" fill="#fff" stroke="#f26200" stroke-width="4"/><path d="M44 44l7 7" stroke="#f26200" stroke-width="5" stroke-linecap="round"/></svg><em>5</em></span><span>Xem lại đơn <i class="en" lang="en">Review your order</i><small>Kiểm tra lần cuối trước khi trả tiền</small></span></h2>
 <div id="tom-tat" class="tom-tat"></div>
-<label><input type="checkbox" id="dong-y"> Tôi đã xem kỹ số trang, kiểu in, số tiền và đồng ý cho tiệm giữ tài liệu 7 ngày</label>
+<label class="xac"><input type="checkbox" id="dong-y"><span>Tôi đã xem kỹ số trang, kiểu in, số tiền <i class="en" lang="en">I have checked the pages, print options and price</i></span></label>
 <p id="loi-gui" class="loi" role="alert"></p>
-<button type="button" id="xac-nhan" class="chinh" disabled>Chốt in, lấy mã QR</button>
-<div class="hai" style="grid-template-columns:1fr"><button type="button" id="sua">Quay lại sửa</button></div>
+<button type="button" id="xac-nhan" class="chinh">Đặt in, lấy mã QR <i class="en" lang="en">Order and get QR code</i></button>
+<div class="hai" style="grid-template-columns:1fr"><button type="button" id="sua">Quay lại sửa <i class="en" lang="en">Go back and edit</i></button></div>
 </section>
 <section class="o ca-hang" id="buoc-xong" hidden>
-<h2 tabindex="-1"><span class="so">6</span>Theo dõi đơn</h2>
+<h2 class="tieu-de" tabindex="-1"><span class="hinh-buoc"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="15" y="5" width="26" height="15" rx="2" fill="#fff" stroke="#0a1a5c" stroke-width="2.5" stroke-linejoin="round"/><rect x="6" y="18" width="44" height="21" rx="5" fill="#0a1a5c"/><circle cx="43" cy="24" r="2.300" fill="#f26200"/><rect x="14" y="31" width="28" height="20" rx="2" fill="#fff" stroke="#0a1a5c" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 41l4 4 8-8" fill="none" stroke="#f26200" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg><em>6</em></span><span>Theo dõi đơn <i class="en" lang="en">Track your order</i><small>Trả tiền xong, máy tự in</small></span></h2>
 <p class="xem-thu o-trong" id="don-gia"><b>Đơn giả.</b> Đừng chuyển tiền.</p>
 <div class="o-qr" id="o-qr">Mã QR đúng số tiền sẽ hiện ở đây khi chạy thật</div>
-<p style="text-align:center">Số tiền: <b id="q-tien"></b><br>Nội dung: <b><span id="q-dau"></span><span id="q-ma"></span></b></p>
-<div class="o-chu" id="o-chu"><p>Khung cho chủ tiệm. Khi chạy thật, tiền chuyển khoản về thì app tự biết. Khách trả tiền mặt thì chủ tiệm bấm nút này.</p><button type="button" id="tien-ve">Đã nhận tiền</button></div>
-<button type="button" id="chay" class="chinh" disabled>Chờ thanh toán</button>
+<p style="text-align:center">Số tiền <i class="en" lang="en">Amount</i>: <b id="q-tien"></b><br>Nội dung <i class="en" lang="en">Transfer note</i>: <b><span id="q-dau"></span><span id="q-ma"></span></b></p>
+<div class="o-chu" id="o-chu"><p>Khung cho chủ tiệm. Khi chạy thật, tiền về thì app tự biết và tự đưa lên máy in.</p><button type="button" id="tien-ve">Đã nhận tiền</button></div>
+<ol class="dong-tt" id="tt"><li><span class="hinh-buoc"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="8" width="16" height="16" rx="3" fill="#fff" stroke="#0a1a5c" stroke-width="2.5" stroke-linejoin="round"/><rect x="32" y="8" width="16" height="16" rx="3" fill="#fff" stroke="#0a1a5c" stroke-width="2.5" stroke-linejoin="round"/><rect x="8" y="32" width="16" height="16" rx="3" fill="#fff" stroke="#0a1a5c" stroke-width="2.5" stroke-linejoin="round"/><g fill="#0a1a5c"><rect x="13" y="13" width="6" height="6"/><rect x="37" y="13" width="6" height="6"/><rect x="13" y="37" width="6" height="6"/></g><g fill="#f26200"><rect x="32" y="32" width="6" height="6"/><rect x="42" y="32" width="6" height="6"/><rect x="37" y="37" width="6" height="6"/><rect x="32" y="42" width="6" height="6"/><rect x="42" y="42" width="6" height="6"/></g></svg></span><span><b>Đã chốt đơn, chờ thanh toán</b><i class="en" lang="en">Order placed, waiting for payment</i></span></li><li><span class="hinh-buoc"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="5" y="14" width="46" height="28" rx="5" fill="#0b8a3a"/><rect x="9" y="18" width="38" height="20" rx="3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="28" cy="28" r="8" fill="#fff"/><text x="28" y="33" fill="#0b8a3a" font-size="13" font-weight="800" text-anchor="middle">đ</text></svg></span><span><b>Đã nhận tiền</b><i class="en" lang="en">Payment received</i></span></li><li><span class="hinh-buoc"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="15" y="5" width="26" height="15" rx="2" fill="#fff" stroke="#0a1a5c" stroke-width="2.5" stroke-linejoin="round"/><g class="to-ra"><rect x="15" y="30" width="26" height="20" rx="2" fill="#fff" stroke="#0a1a5c" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 38h16M20 44h10" stroke="#f26200" stroke-width="2.500" stroke-linecap="round"/></g><rect x="6" y="17" width="44" height="18" rx="5" fill="#0a1a5c"/><circle cx="43" cy="23" r="2.300" fill="#f26200"/></svg></span><span><b>Đơn hàng đã lên máy</b><i class="en" lang="en">Sent to the printer</i></span></li><li><span class="hinh-buoc"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M12 20h32l3 28a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3z" fill="#f26200"/><path d="M20 24v-7a8 8 0 0 1 16 0v7" fill="none" stroke="#0a1a5c" stroke-width="3.500" stroke-linecap="round"/><path d="M20 36l6 6 11-11" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>In xong, mời anh/chị tới lấy</b><i class="en" lang="en">Ready, please come and collect</i></span></li></ol>
 <p id="bao" class="bao" role="status"></p>
-<ul class="dong-tt" id="tt" aria-live="polite"><li class="roi">Đã chốt đơn, chờ thanh toán</li><li>Đã nhận tiền</li><li>Đơn hàng đã lên máy</li><li>In xong, mời anh/chị tới lấy</li></ul>
 <details open id="o-phieu"><summary>Phiếu đơn hàng ở mặt sau cùng</summary><p class="nho">Một tờ riêng nằm cuối xấp giấy, mặt trước để trắng, thông tin in ở mặt sau. Lật úp xấp giấy là thấy ngay đơn của ai. Tài liệu của khách không in thêm gì.</p><div id="phieu" class="to-phieu"></div></details>
-<div class="hai" style="grid-template-columns:1fr"><button type="button" id="moi">Đặt đơn khác</button></div>
+<button type="button" id="moi" class="chinh" hidden>Đặt đơn khác <i class="en" lang="en">New order</i></button>
 </section>
 </main>
-<div class="day-tong" id="day-tong" hidden><div><span><small id="dt-to"></small><b id="dt-tien" aria-live="polite"></b></span><button type="button" id="dt-nut" class="chinh">Đặt in</button></div></div>
+<div class="day-tong" id="day-tong" hidden><div><span><small>Tạm tính <i class="en" lang="en">Estimate</i>, <span id="dt-to"></span></small><b id="dt-tien" aria-live="polite"></b></span><button type="button" id="dt-nut" class="chinh">Đặt in <i class="en" lang="en">Order</i></button></div></div>
 </div>
 
 <div id="anh-the" role="tabpanel" hidden>
 <header class="dau"><div class="gioi-thieu"><h1>Ảnh thẻ online</h1><p class="khau-hieu">Phần này đang chạy thử riêng</p></div></header>
-<main><section class="o ca-hang"><h2>Tiệm đang chuẩn bị phần này</h2><p>Cần ảnh thẻ ngay, anh/chị gọi 0364 020 184.</p><p class="chi-xem-thu"><a href="https://claude.ai/artifact/PE7Uwdh1J5PL3d6zEZqT7W" target="_blank" rel="noopener">Mở bản xem thử ảnh thẻ</a></p></section></main>
+<main><section class="o ca-hang"><h2>Tiệm đang chuẩn bị phần này <i class="en" lang="en">Coming soon</i></h2><p>Cần ảnh thẻ ngay, anh/chị gọi 0364 020 184.</p><p class="chi-xem-thu"><a href="https://claude.ai/artifact/PE7Uwdh1J5PL3d6zEZqT7W" target="_blank" rel="noopener">Mở bản xem thử ảnh thẻ</a></p></section></main>
 </div>
 <div id="in-hinh" role="tabpanel" hidden>
 <header class="dau"><div class="gioi-thieu"><h1>In hình</h1><p class="khau-hieu">Sắp có</p></div></header>
-<main><section class="o ca-hang"><h2>Tiệm đang chuẩn bị phần này</h2><p>Cần in hình ngay, anh/chị gọi 0364 020 184.</p></section></main>
+<main><section class="o ca-hang"><h2>Tiệm đang chuẩn bị phần này <i class="en" lang="en">Coming soon</i></h2><p>Cần in hình ngay, anh/chị gọi 0364 020 184.</p></section></main>
 </div>
 <dialog id="cccd" aria-labelledby="cccd-ten">
-<h2 id="cccd-ten">Ghép căn cước công dân</h2>
-<p>Chụp từng mặt, rồi kéo 4 góc cam cho khít mép thẻ. App ghép 2 mặt lên 1 tờ A4, đúng cỡ thẻ thật.</p>
+<h2 id="cccd-ten">Ghép căn cước công dân <i class="en" lang="en">ID card</i></h2>
+<p>Chụp từng mặt, rồi kéo 4 góc cam cho khít mép thẻ. App ghép 2 mặt lên 1 tờ A4, đúng cỡ thẻ thật.<br><i lang="en">Photograph each side, then drag the 4 orange corners to the card edges.</i></p>
 <div class="hai-mat">
-<section><label class="tai-anh"><input type="file" id="tep-truoc" accept="image/*"><b>Chụp mặt trước</b><small>Hoặc lấy hình có sẵn</small></label>
-<div id="chinh-truoc" hidden><canvas id="ve-truoc" class="keo" aria-label="Kéo 4 góc cho khít mặt trước"></canvas><button type="button" id="xoay-truoc">Xoay hình</button></div></section>
-<section><label class="tai-anh"><input type="file" id="tep-sau" accept="image/*"><b>Chụp mặt sau</b><small>Hoặc lấy hình có sẵn</small></label>
-<div id="chinh-sau" hidden><canvas id="ve-sau" class="keo" aria-label="Kéo 4 góc cho khít mặt sau"></canvas><button type="button" id="xoay-sau">Xoay hình</button></div></section>
+<section><label class="tai-anh"><input type="file" id="tep-truoc" accept="image/*"><b>Chụp mặt trước</b><i class="en" lang="en">Front</i><small>Hoặc lấy hình có sẵn</small></label>
+<div id="chinh-truoc" hidden><canvas id="ve-truoc" class="keo" aria-label="Kéo 4 góc cho khít mặt trước"></canvas><button type="button" id="xoay-truoc">Xoay hình <i class="en" lang="en">Rotate</i></button></div></section>
+<section><label class="tai-anh"><input type="file" id="tep-sau" accept="image/*"><b>Chụp mặt sau</b><i class="en" lang="en">Back</i><small>Hoặc lấy hình có sẵn</small></label>
+<div id="chinh-sau" hidden><canvas id="ve-sau" class="keo" aria-label="Kéo 4 góc cho khít mặt sau"></canvas><button type="button" id="xoay-sau">Xoay hình <i class="en" lang="en">Rotate</i></button></div></section>
 </div>
 <p id="cccd-loi" class="loi" role="alert"></p>
-<button type="button" id="cccd-ghep" class="chinh" disabled>Ghép lên 1 tờ</button>
-<button type="button" id="cccd-dong">Hủy</button>
+<button type="button" id="cccd-ghep" class="chinh" disabled>Ghép lên 1 tờ <i class="en" lang="en">Combine</i></button>
+<button type="button" id="cccd-dong">Hủy <i class="en" lang="en">Cancel</i></button>
 </dialog>
 <dialog id="nan" aria-labelledby="nan-ten">
-<h2 id="nan-ten">Nắn thẳng giấy tờ</h2>
-<p>Kéo 4 góc cam cho khít mép giấy. Nắn thẳng tính thêm 5.000đ một đơn dù mấy trang, để nguyên hình thì không tính thêm. <b id="nan-dem"></b></p>
+<h2 id="nan-ten">Nắn thẳng giấy tờ <i class="en" lang="en">Straighten</i></h2>
+<p>Kéo 4 góc cam cho khít mép giấy. Nắn thẳng tính thêm 5.000đ một đơn dù mấy trang, để nguyên hình thì không tính thêm.<br><i lang="en">Drag the 4 corners to the paper edges. +5,000đ per order, free if kept as is.</i> <b id="nan-dem"></b></p>
 <canvas id="ve-nan" class="keo" aria-label="Kéo 4 góc cho khít mép giấy"></canvas>
-<button type="button" id="nan-ok" class="chinh">Nắn thẳng</button>
-<div class="hai"><button type="button" id="nan-nguyen">Để nguyên hình</button><button type="button" id="xoay-nan">Xoay hình</button></div>
-<button type="button" id="nan-dong">Hủy</button>
+<button type="button" id="nan-ok" class="chinh">Nắn thẳng <i class="en" lang="en">Straighten</i></button>
+<div class="hai"><button type="button" id="nan-nguyen">Để nguyên hình <i class="en" lang="en">Keep as is</i></button><button type="button" id="xoay-nan">Xoay hình <i class="en" lang="en">Rotate</i></button></div>
+<button type="button" id="nan-dong">Hủy <i class="en" lang="en">Cancel</i></button>
 </dialog>
-<dialog id="xem" aria-label="Xem trang lớn"><canvas></canvas><button type="button">Đóng</button></dialog>
+<dialog id="xem" aria-label="Xem trang lớn"><canvas></canvas><button type="button">Đóng <i class="en" lang="en">Close</i></button></dialog>
 <footer class="chan-trang"><p><b>© 2026 Bản quyền thuộc về HKD In Nhanh Long Phước</b></p></footer>
 <script src="vendor/pdfjs/pdf.min.js"></script>
-<script src="js/gia.js"></script>
-<script src="js/huong-dan.js"></script>
-<script src="js/gui-don.js"></script>
-<script src="js/cccd.js"></script>
-<script src="js/photo.js"></script>
-<script src="js/tab.js"></script>
+<script src="js/gia.js?v=3"></script>
+<script src="js/huong-dan.js?v=3"></script>
+<script src="js/gui-don.js?v=3"></script>
+<script src="js/cccd.js?v=3"></script>
+<script src="js/photo.js?v=3"></script>
+<script src="js/tab.js?v=3"></script>
 </body>
 </html>

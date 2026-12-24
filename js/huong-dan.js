@@ -12,21 +12,21 @@
 
   const BUOC = {
     iphone: [
-      ['Mở file, bấm nút Chia sẻ', 'Trong Zalo hoặc Messenger, bấm vào file cho mở ra. Tìm hình ô vuông có mũi tên chỉ lên. Không thấy thì bấm dấu ba chấm hoặc Xem thêm.',
+      ['Mở file, bấm nút Chia sẻ<i class="en" lang="en"> Open the file, tap Share</i>', 'Trong Zalo hoặc Messenger, bấm vào file cho mở ra. Tìm hình ô vuông có mũi tên chỉ lên. Không thấy thì bấm dấu ba chấm hoặc Xem thêm.',
         trangGiay + `<g transform="translate(122 27)">${chiaSe}</g>` + vong(122, 27)],
-      ['Chọn "Lưu vào Tệp"', 'Kéo danh sách lên nếu chưa thấy. Máy để tiếng Anh thì chọn Save to Files.',
+      ['Chọn "Lưu vào Tệp"<i class="en" lang="en"> Choose Save to Files</i>', 'Kéo danh sách lên nếu chưa thấy. Máy để tiếng Anh thì chọn Save to Files.',
         dong(34, 'Sao chép') + dong(70, 'Lưu vào Tệp', true) + dong(106, 'In')],
-      ['Bấm "Lưu"', 'Nút Lưu nằm ở góc trên, bên phải. Không cần đổi thư mục.',
+      ['Bấm "Lưu"<i class="en" lang="en"> Tap Save</i>', 'Nút Lưu nằm ở góc trên, bên phải. Không cần đổi thư mục.',
         chu(16, 32, 'Hủy', '#5b6279') + chu(121, 32, 'Lưu', '#1d4ed8', 13, 'middle') + vong(121, 28, 19) + dong(58, 'iCloud Drive') + dong(94, 'Trên iPhone')],
-      ['Quay lại trang này, chọn file', 'Bấm nút cam ở dưới, vào mục Gần đây rồi bấm file vừa lưu. Máy có hỏi thì bấm Chọn tệp.',
+      ['Quay lại trang này, chọn file<i class="en" lang="en"> Come back here and choose the file</i>', 'Bấm nút cam ở dưới, vào mục Gần đây rồi bấm file vừa lưu. Máy có hỏi thì bấm Chọn tệp.',
         chu(16, 34, 'Gần đây', DAM, 14) + file(20, 50, true) + file(86, 50) + `<path d="M4 126h142" stroke="${NHAT}" stroke-width="2"/>` + chu(42, 149, 'Gần đây', '#1d4ed8', 11, 'middle') + chu(108, 149, 'Duyệt', '#5b6279', 11, 'middle')]
     ],
     android: [
-      ['Mở file, bấm nút Tải về', 'Trong Zalo hoặc Messenger, bấm vào file cho mở ra. Tìm hình mũi tên chỉ xuống. Không thấy thì bấm dấu ba chấm, chọn Tải về hoặc Lưu về máy.',
+      ['Mở file, bấm nút Tải về<i class="en" lang="en"> Open the file, tap Download</i>', 'Trong Zalo hoặc Messenger, bấm vào file cho mở ra. Tìm hình mũi tên chỉ xuống. Không thấy thì bấm dấu ba chấm, chọn Tải về hoặc Lưu về máy.',
         trangGiay + `<g transform="translate(122 27)">${taiVe}</g>` + vong(122, 27)],
-      ['Chờ máy báo đã tải xong', 'File thường nằm trong thư mục Tải về, có máy ghi là Download.',
+      ['Chờ máy báo đã tải xong<i class="en" lang="en"> Wait until it is downloaded</i>', 'File thường nằm trong thư mục Tải về, có máy ghi là Download.',
         trangGiay + `<rect x="14" y="98" width="122" height="34" rx="9" fill="${DAM}"/>` + chu(75, 119, 'Đã tải xong', '#fff', 12, 'middle')],
-      ['Quay lại trang này, chọn file', 'Bấm nút cam ở dưới, vào mục Gần đây hoặc Tải về rồi bấm file vừa tải.',
+      ['Quay lại trang này, chọn file<i class="en" lang="en"> Come back here and choose the file</i>', 'Bấm nút cam ở dưới, vào mục Gần đây hoặc Tải về rồi bấm file vừa tải.',
         chu(16, 34, 'Gần đây', DAM, 14) + file(20, 50, true) + file(86, 50) + dong(118, 'Tải về')]
     ]
   };

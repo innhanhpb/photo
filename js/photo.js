@@ -4,6 +4,9 @@
   const tien = n => Math.round(n).toLocaleString('vi-VN') + 'đ';
   const thoat = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const MOI_LAN = 30, MB_TOI_DA = 40;
+  const en = t => `<i class="en" lang="en">${t}</i>`;
+  const DAI = 20; // nhiều trang hơn mức này thì báo bằng một thẻ tóm tắt, không trải hết trang ra
+  const giam = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const LOAI = { den: 'Đen trắng', mau: 'In màu' };
   // Kiểu in chung cho cả đơn. File nào bật "chỉnh riêng" (rieng) thì không theo kiểu chung nữa.
   const GOC = { kho: 'A4', mau: 'den', mat: 1, dong: 'khong', kieng: 'khong', ban: 1 };
@@ -36,43 +39,65 @@
     b.close();
     return c;
   }
+  /* Đang mở file: mỗi file một thẻ có hình chuyển động */
+  let dangTai = [];
+  const NOI_TAI = { mo: ['Đang mở file', 'Opening'], gui: ['Đang gửi về tiệm', 'Uploading'], doi: ['Đang đổi Word sang PDF, thường dưới 1 phút', 'Converting Word to PDF, usually under a minute'] };
+  function veTai() {
+    const el = $('dang-tai');
+    for (const c of [...el.children]) if (!dangTai.some(w => w.id == c.dataset.id)) c.remove();
+    for (const w of dangTai) {
+      let c = el.querySelector(`[data-id="${w.id}"]`);
+      if (!c) {
+        c = document.createElement('div'); c.dataset.id = w.id; c.className = 'tai ' + (w.word ? 'word' : 'pdf');
+        c.innerHTML = `<span class="xap" aria-hidden="true"><i></i><i></i><i></i><b>${w.word ? 'W' : 'PDF'}</b></span><span class="tai-chu"><b>${thoat(w.ten)}</b><small></small><span class="thanh"><i></i></span></span>${w.word ? `<button type="button" data-bo="${w.id}">Bỏ ${en('Cancel')}</button>` : ''}`;
+        el.append(c);
+      }
+      c.querySelector('small').innerHTML = NOI_TAI[w.buoc][0] + en(NOI_TAI[w.buoc][1]);
+      c.classList.toggle('doi', w.buoc === 'doi');
+    }
+  }
+  const themTai = (ten, word) => { const w = { id: ++so, ten, word, buoc: word ? 'gui' : 'mo' }; dangTai.push(w); veTai(); return w; };
+  const botTai = w => { dangTai = dangTai.filter(x => x !== w); veTai(); };
+  $('dang-tai').onclick = e => { const b = e.target.closest('[data-bo]'); if (b) botTai(dangTai.find(w => w.id == b.dataset.bo)); };
+  const baoTep = chu => { $('loi-tep').textContent += ($('loi-tep').textContent ? '\n' : '') + chu; };
+
   // File Word: máy của tiệm đổi sang PDF, khách xem đúng bản sẽ in
-  let choWord = [];
-  const LOI_WORD = { 'mat-khau': 'file có mật khẩu. Anh/chị gỡ mật khẩu rồi gửi lại.', lau: 'tiệm chưa đổi được file Word lúc này. Anh/chị thử lại, hoặc lưu file thành PDF rồi chọn lại giúp.', 'khong-an-toan': 'file có macro hoặc lấy nội dung từ nơi khác nên tiệm không mở. Anh/chị lưu thành PDF rồi chọn lại giúp.', hong: 'không mở được file này. Anh/chị thử lưu thành PDF rồi chọn lại giúp.' };
-  const veCho = () => {
-    $('cho-word').innerHTML = choWord.map(w => `<div><span><b>${thoat(w.ten)}</b><small>Đang đổi sang PDF để anh/chị xem trước, thường dưới 1 phút</small></span><button type="button" data-bo="${w.id}">Bỏ</button></div>`).join('');
+  const LOI_WORD = {
+    'mat-khau': 'file có mật khẩu. Anh/chị gỡ mật khẩu rồi gửi lại. / Password protected.',
+    lau: 'tiệm chưa đổi được file Word lúc này. Anh/chị thử lại, hoặc lưu file thành PDF rồi chọn lại giúp. / Please try again or save it as PDF.',
+    'khong-an-toan': 'file có macro hoặc lấy nội dung từ nơi khác nên tiệm không mở. Anh/chị lưu thành PDF rồi chọn lại giúp. / Please save it as PDF.',
+    hong: 'không mở được file này. Anh/chị thử lưu thành PDF rồi chọn lại giúp. / Cannot open, please save it as PDF.'
   };
-  $('cho-word').onclick = e => { const b = e.target.closest('[data-bo]'); if (b) { choWord = choWord.filter(w => w.id != b.dataset.bo); veCho(); } };
   async function nhanWord(f) {
-    const w = { id: ++so, ten: f.name }, con = () => choWord.includes(w);
-    choWord.push(w); veCho();
+    const w = themTai(f.name, true), con = () => dangTai.includes(w);
     try {
-      const d = await docPdf(new Blob([await donThat.doiWord(f, con)]), f.name);
+      const d = await docPdf(new Blob([await donThat.doiWord(f, con, () => { w.buoc = 'doi'; veTai(); })]), f.name);
       if (con()) ds.push(d); else d.pdf.destroy();
-    } catch (e) { if (con()) $('loi-tep').textContent += `${$('loi-tep').textContent ? '\n' : ''}${f.name}: ${LOI_WORD[e.word] || (e.word ? LOI_WORD.hong : 'chưa gửi được file về tiệm. Anh/chị chọn lại giúp.')}`; }
-    choWord = choWord.filter(x => x !== w); veCho(); veDs();
+    } catch (e) { if (con()) baoTep(`${f.name}: ${LOI_WORD[e.word] || (e.word ? LOI_WORD.hong : 'chưa gửi được file về tiệm. Anh/chị chọn lại giúp. / Upload failed, please try again.')}`); }
+    botTai(w); veDs();
   }
   async function nhan(files) {
-    const loi = [], hinh = [];
+    const loi = [], hinh = [], viec = [];
     $('loi-tep').textContent = '';
     for (const f of files) {
-      const pdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
-      if (f.size > MB_TOI_DA * 1048576) { loi.push(`${f.name}: nặng hơn ${MB_TOI_DA} MB, anh/chị gửi qua Zalo tiệm giúp.`); continue; }
-      try {
-        if (pdf) ds.push(await docPdf(f));
-        else if (/^image\//.test(f.type)) hinh.push(await docHinh(f));
-        else if (/\.docx?$/i.test(f.name)) {
-          if (!API_PHOTO) loi.push(`${f.name}: bản xem thử chưa đổi được file Word.`);
-          else if (f.size > 20 * 1048576) loi.push(`${f.name}: file Word nặng hơn 20 MB. Anh/chị lưu thành PDF rồi chọn lại giúp.`);
-          else nhanWord(f); // không chờ, để file khác hiện ngay
-        }
-        else loi.push(`${f.name}: app chỉ nhận PDF, Word và hình. Anh/chị lưu file thành PDF rồi gửi lại.`);
-      } catch (e) {
-        loi.push(e.name === 'PasswordException' ? `${f.name}: file có mật khẩu. Anh/chị gỡ mật khẩu rồi gửi lại.` : `${f.name}: không mở được file này.`);
+      if (f.size > MB_TOI_DA * 1048576) loi.push(`${f.name}: nặng hơn ${MB_TOI_DA} MB, anh/chị gọi 0364 020 184 giúp. / Over ${MB_TOI_DA} MB.`);
+      else if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) viec.push([f, themTai(f.name)]);
+      else if (/^image\//.test(f.type)) viec.push([f]);
+      else if (/\.docx?$/i.test(f.name)) {
+        if (!API_PHOTO) loi.push(`${f.name}: bản xem thử chưa đổi được file Word.`);
+        else if (f.size > 20 * 1048576) loi.push(`${f.name}: file Word nặng hơn 20 MB. Anh/chị lưu thành PDF rồi chọn lại giúp. / Word file over 20 MB, please use PDF.`);
+        else nhanWord(f); // không chờ, để file khác hiện ngay
       }
+      else loi.push(`${f.name}: app chỉ nhận PDF, Word và hình. / PDF, Word and images only.`);
+    }
+    if (viec.some(v => v[1]) && !giam) await new Promise(r => setTimeout(r, 700)); // để mắt kịp thấy file đang mở
+    for (const [f, w] of viec) {
+      try { if (w) ds.push(await docPdf(f)); else hinh.push(await docHinh(f)); }
+      catch (e) { loi.push(e.name === 'PasswordException' ? `${f.name}: file có mật khẩu. Anh/chị gỡ mật khẩu rồi gửi lại. / Password protected.` : `${f.name}: không mở được file này. / Cannot open this file.`); }
+      if (w) { botTai(w); veDs(); }
     }
     if (hinh.length) moNan(hinh, (kq, nan) => { ds.push(taiLieu(kq.length > 1 ? `${kq.length} hình chụp giấy tờ` : 'Hình chụp giấy tờ', kq.length, { hinh: kq, nan, chup: true })); veDs(); });
-    $('loi-tep').textContent = loi.join('\n');
+    if (loi.length) baoTep(loi.join('\n'));
     if (files.length && !loi.length) $('chi-dan').open = false;
     veDs();
   }
@@ -134,37 +159,46 @@
     for (const e of es) if (e.isIntersecting) {
       nhin.unobserve(e.target);
       const d = ds.find(x => x.id == e.target.dataset.d);
-      if (d) veTrang(d, +e.target.dataset.i, e.target, 200).catch(() => {});
+      if (d) veTrang(d, +e.target.dataset.i, e.target, 200).catch(() => {}).then(() => e.target.classList.remove('cho'));
     }
   }, { rootMargin: '300px' });
 
   /* Khung từng tài liệu */
-  const nhom = (d, ten, nhan, muc) => `<div class="nhom"><div class="nhan" id="${ten}-${d.id}-n">${nhan}</div><div role="radiogroup" aria-labelledby="${ten}-${d.id}-n">${muc.map(([v, t, s]) =>
-    `<label><input type="radio" name="${ten}-${d.id}" data-o="${ten}" value="${v}"${String(d[ten]) === String(v) ? ' checked' : ''}><span>${t}${s ? `<small>${s}</small>` : ''}</span></label>`).join('')}</div></div>`;
+  const nhom = (d, ten, nhan, muc) => `<div class="nhom"><div class="nhan" id="${ten}-${d.id}-n">${nhan}</div><div role="radiogroup" aria-labelledby="${ten}-${d.id}-n">${muc.map(([v, t, s, e]) =>
+    `<label><input type="radio" name="${ten}-${d.id}" data-o="${ten}" value="${v}"${String(d[ten]) === String(v) ? ' checked' : ''}><span>${t}${e ? en(e) : ''}${s ? `<small>${s}</small>` : ''}</span></label>`).join('')}</div></div>`;
   const khungKieu = d => `<div class="chon2">
-${nhom(d, 'mau', 'Màu in', [['den', 'Đen trắng'], ['mau', 'In màu']])}
-${d.ghep ? '</div>' : `${nhom(d, 'mat', 'Số mặt', [[1, '1 mặt'], [2, '2 mặt']])}
-${nhom(d, 'kho', 'Khổ giấy', [['A4', 'A4'], ['A3', 'A3']])}
-${nhom(d, 'dong', 'Đóng quyển', [['khong', 'Không'], ['co', 'Đóng quyển', '10.000đ/quyển, gồm bìa']])}
-<div data-kieng>${nhom(d, 'kieng', 'Thêm bìa kiếng 2 bên', [['khong', 'Không'], ['co', 'Có bìa kiếng', 'thêm 5.000đ/quyển']])}</div>
+${nhom(d, 'mau', `Màu in ${en('Color')}`, [['den', 'Đen trắng', 0, 'Black & white'], ['mau', 'In màu', 0, 'Color']])}
+${d.ghep ? '</div>' : `${nhom(d, 'mat', `Số mặt ${en('Sides')}`, [[1, '1 mặt', 0, 'One-sided'], [2, '2 mặt', 0, 'Two-sided']])}
+${nhom(d, 'kho', `Khổ giấy ${en('Paper size')}`, [['A4', 'A4'], ['A3', 'A3']])}
+${nhom(d, 'dong', `Đóng quyển ${en('Binding')}`, [['khong', 'Không', 0, 'No'], ['co', 'Đóng quyển', '10.000đ/quyển, gồm bìa', 'Bind with cover']])}
+<div data-kieng>${nhom(d, 'kieng', `Thêm bìa kiếng 2 bên ${en('Clear covers')}`, [['khong', 'Không', 0, 'No'], ['co', 'Có bìa kiếng', 'thêm 5.000đ/quyển', 'Yes']])}</div>
 </div>`}
-<div class="nhan" id="b-${d.id}">Số bản</div><div class="dem" role="group" aria-labelledby="b-${d.id}"><button type="button" data-ban="-1" aria-label="Bớt một bản">−</button><input type="number" data-so min="1" max="999" value="${d.ban}" aria-label="Số bản"><button type="button" data-ban="1" aria-label="Thêm một bản">+</button></div>`;
+<div class="nhan" id="b-${d.id}">Số bản ${en('Copies')}</div><div class="dem" role="group" aria-labelledby="b-${d.id}"><button type="button" data-ban="-1" aria-label="Bớt một bản">−</button><input type="number" data-so min="1" max="999" value="${d.ban}" aria-label="Số bản"><button type="button" data-ban="1" aria-label="Thêm một bản">+</button></div>`;
   const khungTrang = d => Array.from({ length: d.hien }, (_, k) => k + 1).map(i =>
-    `<div class="trang" data-p="${i}"><button type="button" data-xem="${i}" aria-label="Xem lớn trang ${i}"><canvas width="66" height="93" data-d="${d.id}" data-i="${i}"></canvas></button><em></em><label><input type="checkbox" data-tr="${i}" aria-label="In trang ${i}">${i}</label></div>`).join('')
-    + (d.hien < d.n ? `<div class="trang"><button type="button" data-them>Xem thêm ${Math.min(MOI_LAN, d.n - d.hien)} trang</button></div>` : '');
+    `<div class="trang" data-p="${i}" style="--k:${(i - 1) % MOI_LAN}"><button type="button" data-xem="${i}" aria-label="Xem lớn trang ${i}"><canvas class="cho" width="66" height="93" data-d="${d.id}" data-i="${i}"></canvas></button><em></em><label><input type="checkbox" data-tr="${i}" aria-label="In trang ${i}">${i}</label></div>`).join('')
+    + (d.hien < d.n ? `<div class="trang"><button type="button" data-them>Xem thêm ${Math.min(MOI_LAN, d.n - d.hien)} trang ${en('More')}</button></div>` : '');
+  // File dài: một xấp giấy, số trang đếm lên, bấm mới trải từng trang
+  const khungDai = d => `<div class="dai"><div class="chong" aria-hidden="true"><canvas class="cho" width="66" height="93" data-d="${d.id}" data-i="1"></canvas></div>
+<div><strong data-dem>${d.n}</strong><b>trang đã sẵn sàng</b>${en('pages ready')}<button type="button" data-mo>Xem từng trang ${en('View pages')}</button></div></div><div class="day" hidden></div>`;
+  function demLen(el, n) {
+    if (giam) return;
+    const tu = performance.now(), buoc = t => { const k = Math.min(1, (t - tu) / 900); el.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(buoc); };
+    requestAnimationFrame(buoc);
+  }
   function veDs() {
     const el = $('ds');
     for (const c of [...el.children]) if (!ds.some(d => d.id == c.dataset.id)) c.remove();
     for (const d of ds) if (!el.querySelector(`[data-id="${d.id}"]`)) {
       const a = document.createElement('article');
       a.className = 'tl'; a.dataset.id = d.id;
-      a.innerHTML = `<header><h3>${thoat(d.ten)}<small>${d.n} trang</small></h3><button type="button" class="xoa" data-xoa>Bỏ</button></header>
-<div class="day">${khungTrang(d)}</div>
-<label>Trang cần in <input data-khoang placeholder="Ví dụ 1-5, 8" inputmode="text" autocomplete="off" aria-describedby="k-${d.id}"></label><p class="nho" id="k-${d.id}"></p>
-${d.hinh && !d.laMau && !d.ghep ? '<label><input type="checkbox" data-trang> Làm trắng nền giấy, rõ chữ</label>' : ''}
-<label class="rieng"><input type="checkbox" data-rieng> Chọn kiểu in riêng cho file này</label><div class="kieu" hidden></div>`;
+      a.innerHTML = `<header><h3>${thoat(d.ten)}<small>${d.n} trang / pages</small></h3><button type="button" class="xoa" data-xoa>Bỏ ${en('Remove')}</button></header>
+${d.n > DAI ? khungDai(d) : `<div class="day">${khungTrang(d)}</div>`}
+<label>Trang cần in ${en('Pages to print')}<input data-khoang placeholder="Ví dụ / e.g. 1-5, 8" inputmode="text" autocomplete="off" aria-describedby="k-${d.id}"></label><p class="nho" id="k-${d.id}"></p>
+${d.hinh && !d.laMau && !d.ghep ? `<label><input type="checkbox" data-trang> Làm trắng nền giấy, rõ chữ ${en('Whiten paper')}</label>` : ''}
+<label class="rieng"><input type="checkbox" data-rieng> Chọn kiểu in riêng cho file này ${en('Different options for this file')}</label><div class="kieu" hidden></div>`;
       el.append(a);
       a.querySelectorAll('canvas').forEach(c => nhin.observe(c));
+      if (d.n > DAI) demLen(a.querySelector('[data-dem]'), d.n);
     }
     ds.forEach(d => capNhat(d));
     $('o-tien').hidden = $('o-tt').hidden = !ds.length;
@@ -174,12 +208,9 @@ ${d.hinh && !d.laMau && !d.ghep ? '<label><input type="checkbox" data-trang> Là
   function capNhatKieu(d) { // khung chọn kiểu in, dùng cho cả kiểu chung lẫn kiểu riêng
     const a = the(d);
     if (!d.ghep) a.querySelector('[data-kieng]').hidden = d.dong === 'khong';
-    if (d !== chung) return;
-    const luot = d.mat === 2 && CACH_TINH.haiMat === 'mat' ? 2 : 1;
-    a.querySelector('.ket').textContent = `${LOAI[d.mau]}, ${d.kho}, ${d.mat} mặt: ${tien(BANG_GIA[d.mau][0][1] * luot * (d.kho === 'A3' ? CACH_TINH.heSoA3 : 1))} mỗi tờ, in nhiều giá giảm`;
   }
   function veChung() {
-    $('chung').innerHTML = khungKieu(chung) + '<p class="ket"></p>';
+    $('chung').innerHTML = khungKieu(chung);
     capNhatKieu(chung);
   }
   function theoChung() { // kiểu chung đổi thì các file không chỉnh riêng đổi theo
@@ -199,18 +230,18 @@ ${d.hinh && !d.laMau && !d.ghep ? '<label><input type="checkbox" data-trang> Là
     if (!giuO) a.querySelector('[data-khoang]').value = vietTrang(d.chon);
     if (d.rieng) capNhatKieu(d);
     a.querySelector('.rieng').hidden = ds.length < 2 && !d.rieng;
-    $('k-' + d.id).textContent = d.chon.size ? `Đã chọn ${d.chon.size} trang` : 'Chưa chọn trang nào';
+    $('k-' + d.id).textContent = d.chon.size ? `Đã chọn ${d.chon.size} trang / pages selected` : 'Chưa chọn trang nào / No pages selected';
   }
 
   /* Tiền */
   function tinh() {
     const t = tinhTien(ds);
-    $('bang-tien').innerHTML = t.dong.map(o => `<tr><td>${LOAI[o.loai]}, ${o.kho}<small>${o.to.toLocaleString('vi-VN')} tờ${o.dem !== o.to ? `, ${o.dem.toLocaleString('vi-VN')} mặt in` : ''}</small></td><td>${tien(o.tien)}</td></tr>`).join('')
-      + (t.bu ? `<tr><td>Cho đủ mức tối thiểu ${tien(BANG_GIA.toiThieu)}</td><td>${tien(t.bu)}</td></tr>` : '')
-      + (t.quyen ? `<tr><td>Đóng ${t.quyen} quyển<small>Gồm bìa in và bìa lót sau${t.kieng ? `, ${t.kieng} quyển có bìa kiếng 2 bên` : ''}</small></td><td>${tien(t.tienDong)}</td></tr>` : '')
-      + (t.ghep ? `<tr><td>Thiết kế<small>Ghép, nắn thẳng giấy tờ</small></td><td>${tien(t.tienGhep)}</td></tr>` : '')
-      + `<tr class="cong"><td>Tổng cộng</td><td>${tien(t.tong)}</td></tr>`;
-    $('dt-to').textContent = t.to.toLocaleString('vi-VN') + ' tờ';
+    $('bang-tien').innerHTML = t.dong.map(o => `<tr><td>${LOAI[o.loai]}, ${o.kho} ${en(o.loai === 'den' ? 'Black & white' : 'Color')}<small>${o.to.toLocaleString('vi-VN')} tờ${o.dem !== o.to ? `, ${o.dem.toLocaleString('vi-VN')} mặt in` : ''}</small></td><td>${tien(o.tien)}</td></tr>`).join('')
+      + (t.bu ? `<tr><td>Cho đủ mức tối thiểu ${tien(BANG_GIA.toiThieu)} ${en('Minimum charge')}</td><td>${tien(t.bu)}</td></tr>` : '')
+      + (t.quyen ? `<tr><td>Đóng ${t.quyen} quyển ${en('Binding')}<small>Gồm bìa in và bìa lót sau${t.kieng ? `, ${t.kieng} quyển có bìa kiếng 2 bên` : ''}</small></td><td>${tien(t.tienDong)}</td></tr>` : '')
+      + (t.ghep ? `<tr><td>Thiết kế ${en('Scan clean-up')}<small>Ghép, nắn thẳng giấy tờ</small></td><td>${tien(t.tienGhep)}</td></tr>` : '')
+      + `<tr class="cong"><td>Tạm tính ${en('Estimate')}</td><td>${tien(t.tong)}</td></tr>`;
+    $('dt-to').textContent = t.to.toLocaleString('vi-VN') + ' tờ / sheets';
     $('dt-tien').textContent = tien(t.tong);
     $('day-tong').hidden = !ds.length || $('buoc-dat').hidden;
     return t;
@@ -225,6 +256,7 @@ ${d.hinh && !d.laMau && !d.ghep ? '<label><input type="checkbox" data-trang> Là
     const b = e.target.closest('button'), d = cua(e);
     if (!b || !d) return;
     if ('xoa' in b.dataset) { ds = ds.filter(x => x !== d); d.pdf?.destroy(); veDs(); }
+    else if ('mo' in b.dataset) { const a = the(d), day = a.querySelector('.day'); day.hidden = !day.hidden; b.innerHTML = day.hidden ? `Xem từng trang ${en('View pages')}` : `Thu gọn ${en('Hide')}`; if (!day.hidden && !day.children.length) moLai(d, a); }
     else if ('them' in b.dataset) { const a = the(d), cu = a.querySelector('.day').scrollLeft; d.hien = Math.min(d.n, d.hien + MOI_LAN); moLai(d, a); a.querySelector('.day').scrollLeft = cu; }
     else if (b.dataset.ban) { d.ban = Math.max(1, Math.min(999, d.ban + +b.dataset.ban)); the(d).querySelector('[data-so]').value = d.ban; if (d === chung) theoChung(); else { capNhat(d, true); tinh(); } }
     else if (b.dataset.xem) {
@@ -249,7 +281,7 @@ ${d.hinh && !d.laMau && !d.ghep ? '<label><input type="checkbox" data-trang> Là
       i.setAttribute('aria-invalid', !s);
       // gõ sai thì coi như chưa chọn trang, để không in nhầm trang cũ
       d.chon = s || new Set(); capNhat(d, true);
-      if (!s) $('k-' + d.id).textContent = `Chưa đúng. Gõ số từ 1 tới ${d.n}, ví dụ 1-5, 8`;
+      if (!s) $('k-' + d.id).textContent = `Chưa đúng. Gõ số từ 1 tới ${d.n}, ví dụ 1-5, 8 / Use numbers 1 to ${d.n}`;
       tinh(); return;
     }
     if (d === chung) theoChung(); else { capNhat(d, !i.dataset.tr); tinh(); }
@@ -270,49 +302,95 @@ ${d.hinh && !d.laMau && !d.ghep ? '<label><input type="checkbox" data-trang> Là
   /* Các bước đặt */
   const moBuoc = id => {
     for (const b of ['buoc-dat', 'buoc-lai', 'buoc-xong']) $(b).hidden = b !== id;
+    if (id === 'buoc-xong') $('don-cu').hidden = true;
     tinh(); scrollTo(0, 0); $(id).querySelector('h2').focus({ preventScroll: true });
   };
   const mayMau = kho => kho === 'A3' ? 'L15150' : '5210-1'; // màu và bìa; 5210-1 chỉ in tới A4, bìa lấy giấy ở khay sau
   const phieuIn = coMay => ds.map((d, k) => `${k + 1}. ${d.ten}\n` + lenhIn(d).map(x =>
     `   Trang ${vietTrang(new Set(x.trang))}: ${x.kho}, ${x.giay === 'bia' ? 'bìa dày, màu' : (x.mau === 'den' ? 'giấy thường, đen trắng' : 'giấy thường, màu')}, ${x.mat} mặt, ${x.ban} bản = ${x.to} tờ${coMay ? `, máy ${x.mau === 'den' ? '8001 hoặc 7001' : mayMau(x.kho)}${x.giay === 'bia' ? ' khay Rear' : ''}` : ''}`).join('\n')
     + (d.dong !== 'khong' ? `\n   Bìa lót sau: ${d.ban} tờ bìa dày trắng${coMay ? `, máy ${mayMau(d.kho)} khay Rear` : ''}\n   Đóng ${d.ban} quyển${d.kieng === 'co' ? ', bìa kiếng 2 bên' : ''}` : '')).join('\n\n');
-  const khach = () => `Người nhận: ${$('ho-ten').value.trim()}, ${$('sdt').value.trim()}` + ($('ghi-chu').value.trim() ? `\nDặn thêm: ${$('ghi-chu').value.trim()}` : '');
-  $('xem-lai').onclick = () => {
+  const khach = () => `Người nhận: ${$('ho-ten').value.trim()}, ${$('sdt').value.trim()}`;
+  // Thiếu gì thì đưa khách tới đúng chỗ đó và nói rõ, không để bấm mà im lặng
+  const chiCho = (el, o) => { el.scrollIntoView({ behavior: giam ? 'auto' : 'smooth', block: 'center' }); o?.focus({ preventScroll: true }); el.classList.remove('lac'); void el.offsetWidth; el.classList.add('lac'); };
+  const LOI_O = {
+    'ho-ten': v => v.trim() ? '' : 'Anh/chị điền họ tên giúp. / Please enter your name.',
+    sdt: v => /^(0|\+?84)\d{9}$/.test(v.replace(/[\s.-]/g, '')) ? '' : 'Số điện thoại chưa đúng, cần đủ 10 số. / Please enter a 10-digit phone number.'
+  };
+  const kiemO = id => { const l = LOI_O[id]($(id).value); $(id === 'sdt' ? 'loi-sdt' : 'loi-ten').textContent = l; $(id).setAttribute('aria-invalid', !!l); return l; };
+  for (const id in LOI_O) $(id).addEventListener('input', () => { if ($(id).getAttribute('aria-invalid') === 'true') kiemO(id); });
+  $('dt-nut').onclick = () => {
+    if (dangTai.length) return chiCho($('dang-tai'));
     const rong = ds.find(d => !d.chon.size);
-    const loi = choWord.length ? 'File Word đang đổi sang PDF, anh/chị đợi chút giúp.' : rong ? `"${rong.ten}" chưa chọn trang nào để in.` : !$('ho-ten').value.trim() ? 'Anh/chị điền họ tên giúp.' : !/^(0|\+?84)\d{9}$/.test($('sdt').value.replace(/[\s.-]/g, '')) ? 'Số điện thoại chưa đúng, cần đủ 10 số.' : '';
-    $('loi').textContent = loi;
-    if (loi) return;
-    $('tom-tat').textContent = phieuIn() + '\n\n' + khach() + '\n\nTổng cộng: ' + tien(tinhTien(ds).tong);
-    $('dong-y').checked = false; $('xac-nhan').disabled = true;
+    if (rong) return chiCho(the(rong), the(rong).querySelector('[data-khoang]'));
+    const sai = ['ho-ten', 'sdt'].filter(kiemO);
+    if (sai.length) return chiCho($(sai[0]).closest('label'), $(sai[0]));
+    $('tom-tat').textContent = phieuIn() + '\n\n' + khach() + '\n\nTạm tính / Estimate: ' + tien(tinhTien(ds).tong);
+    $('dong-y').checked = false; $('loi-gui').textContent = '';
     moBuoc('buoc-lai');
   };
-  $('dt-nut').onclick = () => { $('o-tt').scrollIntoView({ behavior: 'smooth' }); };
-  $('dong-y').onchange = e => { $('xac-nhan').disabled = !e.target.checked; };
+  $('dong-y').onchange = e => { if (e.target.checked) $('loi-gui').textContent = ''; };
   $('sua').onclick = () => moBuoc('buoc-dat');
   /* Chạy thật: hỏi tiệm vài giây một lần để biết tiền về chưa, in xong chưa */
-  const NOI = { 'da-tra-tien': [1, 'Đã nhận tiền. Bấm Chạy in để đưa tài liệu lên máy.'], 'da-len-may': [2, 'Đơn hàng đã lên máy.'], 'dang-in': [2, 'Đơn hàng đã lên máy, đang in.'], 'da-in': [3, 'In xong, mời anh/chị tới lấy.'], 'can-ho-tro': [2, 'Máy cần người của tiệm xem lại. Anh/chị gọi 0364 020 184 giúp.'] };
+  const GOI = '0364 020 184';
+  const NOI = {
+    'cho-tien': [0, ''],
+    'da-tra-tien': [1, 'Đã nhận tiền, đang đưa tài liệu lên máy in.', 'Payment received, sending to the printer.'],
+    'da-len-may': [2, 'Đơn hàng đã lên máy.', 'Your order is at the printer.'],
+    'dang-in': [2, 'Đơn hàng đã lên máy, đang in.', 'Printing now.'],
+    'da-in': [3, 'In xong, mời anh/chị tới lấy.', 'Ready to collect.'],
+    'can-ho-tro': [2, `Tiệm cần xem lại máy in. Anh/chị gọi ${GOI} giúp.`, `Please call ${GOI}.`]
+  };
   function hienThat(tt) {
-    const [buoc, chu] = NOI[tt] || [0, ''];
-    [...$('tt').children].forEach((x, i) => x.classList.toggle('roi', i <= buoc));
-    $('bao').textContent = chu; $('chay').disabled = tt !== 'da-tra-tien';
-    $('chay').textContent = tt === 'da-tra-tien' ? 'Chạy in' : buoc >= 2 ? 'Đã gửi lên máy' : 'Chờ thanh toán';
+    const n = NOI[tt];
+    if (!n) return;
+    [...$('tt').children].forEach((x, i) => { // xong thì xanh lá, đang chờ hoặc cần xem lại thì cam
+      const cho = i === n[0] && (tt === 'cho-tien' || tt === 'can-ho-tro');
+      x.classList.toggle('roi', i <= n[0] && !cho); x.classList.toggle('dang', cho); x.classList.toggle('chay', i === 2 && (tt === 'da-len-may' || tt === 'dang-in'));
+      if (i === n[0]) x.setAttribute('aria-current', 'step'); else x.removeAttribute('aria-current');
+    });
+    $('buoc-xong').classList.toggle('da-tra', n[0] > 0);
+    if ($('bao').dataset.tt !== tt) { $('bao').dataset.tt = tt; $('bao').innerHTML = n[1] ? n[1] + en(n[2]) : ''; }
+    $('moi').hidden = !n[0]; // tiền về rồi mới cho đặt đơn khác, để không bỏ dở đơn đang trả
   }
+  /* Nhớ đơn đang dở: qua app ngân hàng rồi quay lại, trang có tải lại cũng không mất đơn */
+  const nhoDon = d => { try { d ? localStorage.setItem('photo-don', JSON.stringify(d)) : localStorage.removeItem('photo-don'); } catch { } };
+  const donDo = () => { try { const d = JSON.parse(localStorage.getItem('photo-don')); return d && Date.now() - d.luc < 864e5 && /^PH\w{8}$/.test(d.ma) && d.tong > 0 ? d : null; } catch { return null; } };
+  let hoiNgay = null;
   function theoDoi(ma, tu = Date.now()) {
-    hen = [setTimeout(async () => {
-      let tt; try { tt = (await donThat.hoi(ma)).trangThai; hienThat(tt); } catch { }
-      if (tt !== 'da-in' && tt !== 'can-ho-tro' && Date.now() - tu < 36e5) theoDoi(ma, tu);
-    }, Date.now() - tu < 6e5 ? 5000 : 20000)];
+    clearTimeout(hen[0]);
+    const hoi = async () => {
+      let tt;
+      try {
+        tt = (await donThat.hoi(ma)).trangThai;
+        if (hoiNgay !== hoi) return; // khách đã qua đơn khác
+        hienThat(tt);
+        if (tt === 'da-tra-tien') hienThat(tt = (await donThat.chay(ma)).trangThai); // thường tiệm đã tự đưa lên máy, đây là phòng hờ
+      } catch { }
+      if (hoiNgay !== hoi) return;
+      if (tt === 'da-in' || tt === 'can-ho-tro' || tt === 'khong-thay') { nhoDon(null); hoiNgay = null; return; }
+      if (Date.now() - tu < 72e5) { clearTimeout(hen[0]); hen = [setTimeout(hoi, Date.now() - tu < 6e5 ? 4000 : 20000)]; }
+    };
+    hoiNgay = hoi; hen = [setTimeout(hoi, 4000)];
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && hoiNgay) { clearTimeout(hen[0]); hoiNgay(); } });
+  function moDon(ma, tong) {
+    for (const i of ['don-gia', 'o-chu', 'o-phieu']) $(i).hidden = true; // phần chỉ dành cho bản xem thử
+    $('q-ma').textContent = ma; $('q-tien').textContent = tien(tong);
+    $('q-dau').textContent = 'SEVQR '; // VietinBank cần chữ này đứng đầu thì SePay mới báo tiền về
+    const anh = new Image(); anh.alt = 'Mã QR chuyển khoản ' + tien(tong); anh.src = donThat.qr(ma, tong); $('o-qr').replaceChildren(anh);
+    hienThat('cho-tien'); moBuoc('buoc-xong'); theoDoi(ma);
   }
   async function guiThat(ma, tong) {
-    const nut = $('xac-nhan'), cu = nut.textContent;
-    nut.disabled = true; nut.textContent = 'Đang gửi tài liệu về tiệm...'; $('loi-gui').textContent = '';
+    const nut = $('xac-nhan'), cu = nut.innerHTML;
+    nut.disabled = true; nut.classList.add('dang-gui'); nut.innerHTML = `Đang gửi tài liệu về tiệm ${en('Uploading')}`; $('loi-gui').textContent = '';
     try {
-      await donThat.gui({ maDon: ma, ten: $('ho-ten').value.trim(), sdt: $('sdt').value, ghiChu: $('ghi-chu').value.trim(), soTien: tong, dongYGiu7Ngay: $('dong-y').checked }, ds.map(d => ({ ...d, hinhIn: () => hinhIn(d) })));
+      await donThat.gui({ maDon: ma, ten: $('ho-ten').value.trim(), sdt: $('sdt').value, soTien: tong, daXemKy: $('dong-y').checked }, ds.map(d => ({ ...d, hinhIn: () => hinhIn(d) })));
       return true;
-    } catch (e) { $('loi-gui').textContent = 'Chưa gửi được: ' + e.message + '. Anh/chị bấm lại giúp.'; nut.disabled = false; return false; }
-    finally { nut.textContent = cu; }
+    } catch (e) { $('loi-gui').textContent = 'Chưa gửi được: ' + e.message + '. Anh/chị bấm lại giúp. / Not sent, please try again.'; return false; }
+    finally { nut.innerHTML = cu; nut.disabled = false; nut.classList.remove('dang-gui'); }
   }
   $('xac-nhan').onclick = async () => {
+    if (!$('dong-y').checked) { $('loi-gui').textContent = 'Anh/chị tích vào ô xác nhận ở trên trước giúp. / Please tick the box above first.'; return chiCho($('dong-y').closest('label'), $('dong-y')); }
     const n = new Date(), p = x => String(x).padStart(2, '0');
     $('q-ma').textContent = 'PH' + p(n.getDate()) + p(n.getMonth() + 1) + Array.from({ length: 4 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random() * 31 | 0]).join('');
     $('q-tien').textContent = tien(tinhTien(ds).tong);
@@ -321,39 +399,29 @@ ${d.hinh && !d.laMau && !d.ghep ? '<label><input type="checkbox" data-trang> Là
     if (API_PHOTO) {
       const ma = $('q-ma').textContent, tong = tinhTien(ds).tong;
       if (!await guiThat(ma, tong)) return;
-      for (const i of ['don-gia', 'o-chu', 'o-phieu']) $(i).hidden = true; // phần chỉ dành cho bản xem thử
-      $('q-dau').textContent = 'SEVQR '; // VietinBank cần chữ này đứng đầu thì SePay mới báo tiền về
-      const anh = new Image(); anh.alt = 'Mã QR chuyển khoản ' + tien(tong); anh.src = donThat.qr(ma, tong); $('o-qr').replaceChildren(anh);
-      hen.forEach(clearTimeout); hienThat('cho-tien'); moBuoc('buoc-xong'); theoDoi(ma);
+      nhoDon({ ma, tong, luc: Date.now() });
+      moDon(ma, tong);
       return;
     }
-    const li = [...$('tt').children];
-    li.forEach((x, i) => x.classList.toggle('roi', !i));
-    hen.forEach(clearTimeout); $('tien-ve').disabled = false; $('chay').disabled = true; $('chay').textContent = 'Chờ thanh toán'; $('bao').textContent = '';
+    hen.forEach(clearTimeout); $('tien-ve').disabled = false; hienThat('cho-tien');
     moBuoc('buoc-xong');
   };
   $('tien-ve').onclick = e => {
-    e.target.disabled = true; $('chay').disabled = false; $('chay').textContent = 'Chạy in';
-    $('tt').children[1].classList.add('roi');
-    $('bao').textContent = 'Đã nhận tiền. Bấm Chạy in để đưa tài liệu lên máy.';
+    e.target.disabled = true; hienThat('da-tra-tien');
+    hen = ['da-len-may', 'dang-in', 'da-in'].map((tt, i) => setTimeout(() => hienThat(tt), 1500 + i * 2500));
   };
-  $('chay').onclick = async e => {
-    if (API_PHOTO) {
-      e.target.disabled = true;
-      try { hienThat((await donThat.chay($('q-ma').textContent)).trangThai); } catch (x) { $('bao').textContent = 'Chưa đưa lên máy được: ' + x.message + '. Bấm lại giúp.'; e.target.disabled = false; }
-      return;
-    }
-    const li = $('tt').children;
-    e.target.disabled = true; e.target.textContent = 'Đã gửi lên máy';
-    li[2].classList.add('roi'); $('bao').textContent = 'Đơn hàng đã lên máy, đang in.';
-    hen = [setTimeout(() => { li[3].classList.add('roi'); $('bao').textContent = 'In xong, mời anh/chị tới lấy.'; }, 4000)];
-  };
-  $('moi').onclick = () => { choWord = []; veCho(); hen.forEach(clearTimeout); ds.forEach(d => d.pdf?.destroy()); ds = []; Object.assign(chung, GOC); veChung(); veDs(); $('ghi-chu').value = ''; moBuoc('buoc-dat'); };
+  $('moi').onclick = () => { dangTai = []; veTai(); hoiNgay = null; nhoDon(null); hen.forEach(clearTimeout); ds.forEach(d => d.pdf?.destroy()); ds = []; Object.assign(chung, GOC); veChung(); veDs(); moBuoc('buoc-dat'); };
 
   veChung();
+  const cu = API_PHOTO && donDo();
+  if (cu) {
+    const nut = $('don-cu');
+    nut.innerHTML = `<span>Anh/chị có đơn <b>${cu.ma}</b> đang làm dở ${en('You have an order in progress')}</span><b>Mở lại đơn ${en('Open')}</b>`;
+    nut.hidden = false; nut.onclick = () => { nut.hidden = true; moDon(cu.ma, cu.tong); };
+  }
 
   /* Giữ chữ đã gõ khi trang tự tải bản mới */
-  const O = ['ho-ten', 'sdt', 'ghi-chu'], hot = window.claude?.hot;
+  const O = ['ho-ten', 'sdt'], hot = window.claude?.hot;
   hot?.snapshot?.(() => ({ ...Object.fromEntries(O.map(i => [i, $(i).value])), kieu: kieuChung() }));
   hot?.ready?.(d => { for (const i of O) if (d?.[i] && !$(i).value) $(i).value = d[i]; if (d?.kieu) { for (const k in GOC) if (typeof d.kieu[k] === typeof GOC[k]) chung[k] = d.kieu[k]; veChung(); theoChung(); } });
 }

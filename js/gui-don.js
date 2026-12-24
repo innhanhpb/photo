@@ -51,9 +51,10 @@ if (API_PHOTO) { // chạy thật: bỏ mọi thứ chỉ dành cho bản xem th
       return goi('don', { phieu: { ...phieu, taiLieu: tl }, tep });
     },
     // Gửi file Word về tiệm, máy tiệm đổi sang PDF rồi trả lại. con(): khách còn chờ file này không.
-    async doiWord(f, con) {
+    async doiWord(f, con, daGui) {
       const id = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
       await goi('word', { id, duoi: /\.doc$/i.test(f.name) ? 'doc' : 'docx', tep: await b64(new Uint8Array(await f.arrayBuffer())) });
+      daGui();
       const han = Date.now() + 18e4;
       while (con() && Date.now() < han) {
         await new Promise(r => setTimeout(r, 2500));
